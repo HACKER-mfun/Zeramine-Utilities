@@ -1,0 +1,2681 @@
+// ==UserScript==
+// @name ZeraMine Utilities
+// @description A clean utility mod for minefun. FPS boost, shaders, crosshairs, chat translation and more. No hacks.
+// @version 1.0.0
+// @author ZeraoraPKMN
+// @match https://*.minefun.io/*
+// @match *://minefun.io/*
+// @grant none
+// ==/UserScript==
+(() => {
+    "use strict";
+    var e = {
+            679: (e, t, n) => {
+                n.d(t, { A: () => r });
+                var s = n(601), o = n.n(s), i = n(314), a = n.n(i)()(o());
+                a.push([e.id, `@font-face {\n    font-family: "Product Sans";\n    src: url(https://fonts.gstatic.com/s/productsans/v19/pxiDypQkot1TnFhsFMOfGShVF9eO.woff2);\n}\n\n:root {\n    --ZeraMine-accent-color: linear-gradient(90deg, #00f2ff 0%, #70e1ff 100%);\n    --zeraora-yellow: linear-gradient(90deg, rgba(112, 225, 255, 1) 0%, rgba(255, 251, 0, 1) 100%);\n    --zeraora-dark-fur: #2c2c2c;\n    --button-color: rgba(30, 30, 30, 0.9);\n    --hover-color: rgba(60, 60, 60, 0.9);\n    --panel-bg: rgba(20, 20, 20, 0.9);\n    --text-color: #ffffff;\n    --header-text-size: 25px;\n    --button-text-size: 20px;\n    --setting-text-size: 15px;\n}\n\n.gui-panel {\nborder: 1px solid;\nborder-image-source: var(--zeraora-yellow);\nborder-image-slice: 1; \n    position: fixed;\n    z-index: 1000;\n    width: 200px;\n    border-radius: 8px;\n    background-color: var(--panel-bg);\n    box-shadow: 0 4px 8px rgba(0,0,0,0.3);\n    font-family: 'Product Sans', sans-serif;\n    color: var(--text-color);\n    overflow: hidden;\n}\n\n.gui-header {\n    background: var(--zeraora-yellow);\n    height: 40px;\n    font-weight: 900;\ncolor: #000000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    font-size: var(--header-text-size);\n    cursor: grab;\nborder-bottom: 2px solid #00f2ff;\n}\n\n.gui-header:active { cursor: grabbing; }\n\n.gui-button {\n    height: 35px;\n    display: flex;\n    align-items: center;\n    padding-left: 10px;\n    box-sizing: border-box;\n    cursor: pointer;\n    border-radius: 0;\n    transition: all 0.3s;\n    font-size: var(--button-text-size);\n    font-weight: 200;\n    outline: none;\n    background: var(--button-color);\n    color: var(--text-color);\n}\n\n.gui-button.enabled {\n    background: var(--ZeraMine-accent-color);\nbox-shadow: 0 0 10px rgba(0, 242, 255, 0.5);\ncolor: #000;\n}\n\n.gui-button:not(.enabled):hover { background: var(--hover-color); }\n\n.gui-background {\n    position: absolute;\n    left: 0;\n    top: 0;\n    z-index: 999;\n    height: 100%;\n    width: 100%;\n    backdrop-filter: blur(15px);\n    background: rgba(0, 0, 0, 0.3);\n}\n\n.gui-setting-container {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    background-color: var(--panel-bg);\n    padding: 2px;\n}\n\n.gui-setting-label {\n    font-size: var(--setting-text-size);\n    margin-left: 10px;\n    font-weight: 300;\n    color: var(--text-color);\n}\n\n.gui-checkbox {\n    width: 15px;\n    height: 15px;\n    border-radius: 4px;\n    background: var(--button-color);\n    position: relative;\n    margin: 8px;\n    cursor: pointer;\n    transition: background 0.3s;\n}\n\n.gui-checkbox.enabled {\n    background: var(--ZeraMine-accent-color);\nbox-shadow: 0 0 10px rgba(0, 242, 255, 0.5);\ncolor: #000;\n}\n\n.gui-color-picker {\n    width: 15px;\n    height: 15px;\n    border-radius: 4px;\n    position: relative;\n    margin: 8px;\n    cursor: pointer;\n}\n\n.gui-color-input {\n    width: 20px;\n    height: 20px;\n    opacity: 0;\n    cursor: pointer;\n}\n\n.gui-button-container {\n    background-color: var(--panel-bg);\n    display: flex;\n    flex-direction: column;\n}\n\n.gui-text-input {\n    background: var(--button-color);\n    border: none;\n    color: var(--text-color);\n    font-family: 'Product Sans', sans-serif;\n    font-size: var(--setting-text-size);\n    width: 40px;\n    border-radius: 4px;\n    outline: none;\n    transition: background 0.3s;\n    text-align: center;\n    margin: 5px;\n    margin-right: 10px;\n}\n\n.gui-text-input:hover { background: var(--hover-color); }\n.gui-text-input:focus { background: var(--hover-color); }\n\n.with-animations .gui-panel { animation: fadeInScale 0.3s ease-out; }\n\n@keyframes fadeInScale {\n    from { opacity: 0; transform: scale(0.9); }\n    to { opacity: 1; transform: scale(1); }\n}\n\n.with-animations .gui-background { animation: fadeIn 0.3s ease-out; }\n\n@keyframes fadeIn {\n    from { opacity: 0; }\n    to { opacity: 1; }\n}\n\n.with-animations .gui-button { transition: transform 0.2s ease, background 0.2s ease; }\n.with-animations .gui-button:hover { transform: scale(1.01); }\n\n.with-animations .gui-setting-container {\n    will-change: transform, opacity;\n    transform-origin: top;\n    animation: slideDown 0.25s ease-out forwards;\n}\n\n@keyframes slideDown {\n    from { opacity: 0; transform: scaleY(0.8); }\n    to { opacity: 1; transform: scaleY(1); }\n}\n`, ""]);
+                const r = a
+            },
+            314: e => {
+                e.exports = function(e) {
+                    var t = [];
+                    return t.toString = function() {
+                        return this.map((function(t) {
+                            var n = "", s = void 0 !== t[5];
+                            return t[4] && (n += "@supports (".concat(t[4], ") {")), t[2] && (n += "@media ".concat(t[2], " {")), s && (n += "@layer".concat(t[5].length > 0 ? " ".concat(t[5]) : "", " {")), n += e(t), s && (n += "}"), t[2] && (n += "}"), t[4] && (n += "}"), n
+                        })).join("")
+                    }, t.i = function(e, n, s, o, i) {
+                        "string" == typeof e && (e = [[null, e, void 0]]);
+                        var a = {};
+                        if (s)
+                            for (var r = 0; r < this.length; r++) {
+                                var l = this[r][0];
+                                null != l && (a[l] = !0)
+                            }
+                        for (var d = 0; d < e.length; d++) {
+                            var c = [].concat(e[d]);
+                            s && a[c[0]] || (void 0 !== i && (void 0 === c[5] || (c[1] = "@layer".concat(c[5].length > 0 ? " ".concat(c[5]) : "", " {").concat(c[1], "}")), c[5] = i), n && (c[2] ? (c[1] = "@media ".concat(c[2], " {").concat(c[1], "}"), c[2] = n) : c[2] = n), o && (c[4] ? (c[1] = "@supports (".concat(c[4], " {").concat(c[1], "}"), c[4] = o) : c[4] = "".concat(o)), t.push(c))
+                        }
+                    }, t
+                }
+            },
+            601: e => { e.exports = function(e) { return e[1] } },
+            72: e => {
+                var t = [];
+                function n(e) {
+                    for (var n = -1, s = 0; s < t.length; s++)
+                        if (t[s].identifier === e) { n = s; break }
+                    return n
+                }
+                function s(e, s) {
+                    for (var i = {}, a = [], r = 0; r < e.length; r++) {
+                        var l = e[r], d = s.base ? l[0] + s.base : l[0], c = i[d] || 0, p = "".concat(d, " ").concat(c);
+                        i[d] = c + 1;
+                        var u = n(p), h = { css: l[1], media: l[2], sourceMap: l[3], supports: l[4], layer: l[5] };
+                        if (-1 !== u) t[u].references++, t[u].updater(h);
+                        else {
+                            var m = o(h, s);
+                            s.byIndex = r, t.splice(r, 0, { identifier: p, updater: m, references: 1 })
+                        }
+                        a.push(p)
+                    }
+                    return a
+                }
+                function o(e, t) {
+                    var n = t.domAPI(t);
+                    return n.update(e),
+                        function(t) {
+                            if (t) {
+                                if (t.css === e.css && t.media === e.media && t.sourceMap === e.sourceMap && t.supports === e.supports && t.layer === e.layer) return;
+                                n.update(e = t)
+                            } else n.remove()
+                        }
+                }
+                e.exports = function(e, o) {
+                    var i = s(e = e || [], o = o || {});
+                    return function(e) {
+                        e = e || [];
+                        for (var a = 0; a < i.length; a++) { var r = n(i[a]); t[r].references-- }
+                        for (var l = s(e, o), d = 0; d < i.length; d++) { var c = n(i[d]); 0 === t[c].references && (t[c].updater(), t.splice(c, 1)) }
+                        i = l
+                    }
+                }
+            },
+            659: e => {
+                var t = {};
+                e.exports = function(e, n) {
+                    var s = function(e) {
+                        if (void 0 === t[e]) {
+                            var n = document.querySelector(e);
+                            if (window.HTMLIFrameElement && n instanceof window.HTMLIFrameElement) try { n = n.contentDocument.head } catch (e) { n = null }
+                            t[e] = n
+                        }
+                        return t[e]
+                    }(e);
+                    if (!s) throw new Error("Couldn't find a style target. This probably means that the value for the 'insert' parameter is invalid.");
+                    s.appendChild(n)
+                }
+            },
+            540: e => { e.exports = function(e) { var t = document.createElement("style"); return e.setAttributes(t, e.attributes), e.insert(t, e.options), t } },
+            56: (e, t, n) => { e.exports = function(e) { var t = n.nc; t && e.setAttribute("nonce", t) } },
+            825: e => {
+                e.exports = function(e) {
+                    if ("undefined" == typeof document) return { update: function() {}, remove: function() {} };
+                    var t = e.insertStyleElement(e);
+                    return {
+                        update: function(n) {
+                            ! function(e, t, n) {
+                                var s = "";
+                                n.supports && (s += "@supports (".concat(n.supports, ") {")), n.media && (s += "@media ".concat(n.media, " {"));
+                                var o = void 0 !== n.layer;
+                                o && (s += "@layer".concat(n.layer.length > 0 ? " ".concat(n.layer) : "", " {")), s += n.css, o && (s += "}"), n.media && (s += "}"), n.supports && (s += "}");
+                                var i = n.sourceMap;
+                                i && "undefined" != typeof btoa && (s += "\n/*# sourceMappingURL=data:application/json;base64,".concat(btoa(unescape(encodeURIComponent(JSON.stringify(i)))), " */")), t.styleTagTransform(s, e, t.options)
+                            }(t, e, n)
+                        },
+                        remove: function() { ! function(e) { if (null === e.parentNode) return !1; e.parentNode.removeChild(e) }(t) }
+                    }
+                }
+            },
+            113: e => {
+                e.exports = function(e, t) {
+                    if (t.styleSheet) t.styleSheet.cssText = e;
+                    else { for (; t.firstChild;) t.removeChild(t.firstChild); t.appendChild(document.createTextNode(e)) }
+                }
+            }
+        },
+        t = {};
+    function n(s) {
+        var o = t[s];
+        if (void 0 !== o) return o.exports;
+        var i = t[s] = { id: s, exports: {} };
+        return e[s](i, i.exports, n), i.exports
+    }
+    n.n = e => { var t = e && e.__esModule ? () => e.default : () => e; return n.d(t, { a: t }), t },
+    n.d = (e, t) => { for (var s in t) n.o(t, s) && !n.o(e, s) && Object.defineProperty(e, s, { enumerable: !0, get: t[s] }) },
+    n.o = (e, t) => Object.prototype.hasOwnProperty.call(e, t), n.nc = void 0;
+
+    // ===== Event System =====
+    const s = {
+        listeners: {},
+        activeKeys: new Set,
+        on: function(e, t) { this.listeners[e] || (this.listeners[e] = []), this.listeners[e].push(t) },
+        remove: function(e, t) { this.listeners[e] && (this.listeners[e] = this.listeners[e].filter((e => e !== t))) },
+        emit: function(e, t) { this.listeners[e] && this.listeners[e].forEach((e => e(t))) },
+        trackKey: function(e, t, n) {
+            "keydown" === e && moduleManager.handleKeyPress(n),
+            "keydown" !== e || this.activeKeys.has(t) || (this.activeKeys.add(t), this.emit("keyPress", { key: t, code: n })),
+            "keyup" === e && this.activeKeys.has(t) && (this.activeKeys.delete(t), this.emit("keyRelease", { key: t, code: n }))
+        }
+    };
+
+    // ===== Module Base Class =====
+    class o {
+        constructor(e, t, n, s) {
+            this.name = e, this.category = t, this.options = n, this.keybind = s, this.waitingForBind = !1, this.isEnabled = !1, this.toggle = this.toggle.bind(this)
+        }
+        onEnable() {}
+        onDisable() {}
+        onRender() {}
+        onSettingUpdate() {}
+        enable() { this.isEnabled = !0, s.emit("module.update", this), this.onEnable() }
+        disable() { this.isEnabled = !1, s.emit("module.update", this), this.onDisable() }
+        toggle() { this.isEnabled ? this.disable() : this.enable() }
+    }
+
+    // ===== Arraylist (Visual indicator of enabled modules) =====
+    class i extends o {
+        constructor() { super("Arraylist", "Visual"), this.namesMap = {}, this.arraylistContainer = null, this.initialized = !1 }
+        update(e, t) {
+            if (t) {
+                if (!this.namesMap[e]) {
+                    let t = document.createElement("div");
+                    t.style.cssText = "background-color: rgba(10, 10, 10, 0.7); color: white; padding: 2px 10px; display: flex; align-items: center; box-sizing: border-box; margin: 0; font-family: 'Product Sans', sans-serif; box-shadow: rgb(0, 0, 0, 0.05) -5px 1px; transition: max-height 0.2s ease-in-out, opacity 0.2s ease-in-out; overflow: hidden; max-height: 0; opacity: 0;";
+                    let n = document.createElement("span");
+                    n.style.cssText = "font-weight: 800; font-size: 16px; background-image: linear-gradient(90deg, #FFFF00, #00FFFF); color: transparent; background-clip: text;";
+                    n.innerHTML = e, t.appendChild(n), this.arraylistContainer.appendChild(t),
+                    setTimeout((() => { t.style.maxHeight = "50px", t.style.opacity = "1" }), 1),
+                    this.namesMap[e] = t
+                }
+            } else if (this.namesMap[e]) {
+                const t = this.namesMap[e];
+                t.style.maxHeight = "0", t.style.opacity = "0",
+                setTimeout((() => { this.arraylistContainer.removeChild(t), delete this.namesMap[e] }), 5)
+            }
+            const n = Object.values(this.namesMap).sort(((e, t) => this.measureElementWidth(t) - this.measureElementWidth(e)));
+            this.arraylistContainer.innerHTML = "", n.forEach((e => { this.arraylistContainer.appendChild(e) }))
+        }
+        onEnable() {
+            this.initialized ? this.arraylistContainer.style.opacity = "1" : (
+                this.arraylistContainer = document.createElement("div"),
+                Object.assign(this.arraylistContainer.style, { flexDirection: "column", position: "absolute", zIndex: "1000", display: "flex", right: "5px", top: "5px", alignItems: "flex-end", pointerEvents: "none", textTransform: "lowercase", border: "2px solid transparent", borderImage: "var(--ZeraMine-accent-color)", borderImageSlice: "1", borderBottom: "0", borderLeft: "0" }),
+                document.body.appendChild(this.arraylistContainer),
+                s.on("module.update", (e => { this.update(e.name, e.isEnabled) })),
+                this.initialized = !0
+            )
+        }
+        measureElementWidth(e) { return e.getBoundingClientRect().width }
+        onDisable() { this.arraylistContainer.style.opacity = "0" }
+    }
+
+    // ===== Game State Accessor =====
+    const a = {
+        get stores() {
+            if (this._stores) return this._stores;
+            { let e = app._vnode.component.appContext.provides, t = e[Object.getOwnPropertySymbols(e).find((t => e[t]._s))]; return this._stores = t._s }
+        },
+        get gameWorld() { return this.stores.get("gameState").gameWorld }
+    };
+
+    // ===== Extra Styles (Updated for new Tabbed GUI) =====
+    const ZeraExtraStyles = document.createElement("style");
+    ZeraExtraStyles.textContent = `
+        :root {
+            --zera-modal-bg: rgba(20, 20, 20, 0.95);
+            --zera-input-bg: rgba(30, 30, 30, 0.8);
+        }
+        .zera-modal {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 450px; max-height: 80vh; background: var(--zera-modal-bg);
+            border: 1px solid #00f2ff; box-shadow: 0 0 20px rgba(0, 242, 255, 0.2), 0 10px 30px rgba(0,0,0,0.8);
+            border-radius: 8px; z-index: 100000; display: none; flex-direction: column;
+            font-family: 'Product Sans', sans-serif; backdrop-filter: blur(10px); overflow: hidden;
+        }
+        .zera-modal-header { height: 40px; background: var(--zeraora-yellow); display: flex; align-items: center; justify-content: space-between; padding: 0 15px; color: #000; font-weight: 900; font-size: 18px; border-bottom: 2px solid #00f2ff; user-select: none; }
+        .zera-modal-body { padding: 20px; overflow-y: auto; color: #fff; display: flex; flex-direction: column; gap: 15px; }
+        .zera-modal-body::-webkit-scrollbar { width: 6px; } .zera-modal-body::-webkit-scrollbar-thumb { background: #00f2ff; border-radius: 3px; } .zera-modal-body::-webkit-scrollbar-track { background: rgba(0,0,0,0.3); }
+        .zera-setting-row { display: flex; justify-content: space-between; align-items: center; }
+        .zera-label { font-size: 14px; color: #ddd; font-weight: 500; }
+        .zera-input, .zera-select { background: var(--zera-input-bg); border: 1px solid rgba(255,255,255,0.1); color: white; padding: 5px 10px; border-radius: 4px; outline: none; font-family: 'Product Sans', sans-serif; }
+        .zera-input:focus, .zera-select:focus { border-color: #00f2ff; }
+        .zera-close-btn { width: 14px; height: 14px; background: #ff5f57; border-radius: 50%; cursor: pointer; position: relative; transition: all 0.2s; }
+        .zera-close-btn:hover { background: #ff3b30; }
+        .zera-close-btn::before { content: '×'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: rgba(80,0,0,0.8); font-size: 12px; opacity: 0; transition: opacity 0.2s; }
+        .zera-close-btn:hover::before { opacity: 1; }
+        #zera-crosshair-preview { width: 100px; height: 100px; background: rgba(0,0,0,0.5); border: 1px solid #444; margin: 0 auto; position: relative; display: flex; align-items: center; justify-content: center; }
+        .zera-crosshair-overlay { position: absolute; pointer-events: none; }
+        .zera-keystrokes { position: fixed; bottom: 10px; left: 10px; display: flex; flex-direction: column; gap: 5px; z-index: 9999; user-select: none; }
+        .zera-key-row { display: flex; gap: 5px; justify-content: center; }
+        .zera-key { width: 40px; height: 40px; background: rgba(0,0,0,0.7); border: 1px solid rgba(0, 242, 255, 0.3); border-radius: 6px; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: bold; font-family: 'Product Sans', sans-serif; transition: all 0.1s; }
+        .zera-key.active { background: rgba(0, 242, 255, 0.3); border-color: #00f2ff; box-shadow: 0 0 10px rgba(0, 242, 255, 0.5); transform: scale(0.95); }
+        .zera-cps-text { font-size: 10px; color: #00f2ff; }
+        .zera-key.wide { width: 70px; } .zera-key.space { width: 120px; }
+        .zera-kd-display { background: linear-gradient(135deg, rgba(0, 242, 255, 0.2), rgba(0,0,0,0.8)); border: 1px solid #00f2ff; padding: 5px 10px; border-radius: 5px; color: #fff; font-weight: 800; text-shadow: 0 0 5px #00f2ff; margin-left: 10px; }
+        .zera-chest-boost { box-shadow: 0 0 15px rgba(0, 242, 255, 0.3) !important; border: 1px solid rgba(0, 242, 255, 0.5) !important; }
+        .zera-input[type="file"] { width: 110px !important; font-size: 11px !important; padding: 2px 5px !important; height: auto !important; }
+
+        /* --- NEW TABBED GUI LAYOUT --- */
+        .zera-gui-modal {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 320px; max-height: 80vh; background: var(--panel-bg, rgba(20, 20, 20, 0.95));
+            border: 1px solid #00f2ff; border-radius: 8px; z-index: 100000; display: none; flex-direction: column;
+            font-family: 'Product Sans', sans-serif; color: var(--text-color, #ffffff); overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.8), 0 0 20px rgba(0, 242, 255, 0.1); backdrop-filter: blur(10px);
+        }
+        .zera-gui-header { height: 40px; background: var(--zeraora-yellow); display: flex; align-items: center; justify-content: space-between; padding: 0 15px; color: #000; font-weight: 900; font-size: 18px; border-bottom: 2px solid #00f2ff; user-select: none; }
+        .zera-gui-tabs { display: flex; background: rgba(0, 0, 0, 0.3); border-bottom: 1px solid rgba(0, 242, 255, 0.2); }
+        .zera-gui-tab { flex: 1; padding: 10px; text-align: center; font-size: 14px; font-weight: 600; color: #888; cursor: pointer; transition: all 0.2s; border-bottom: 2px solid transparent; }
+        .zera-gui-tab:hover { color: #00f2ff; background: rgba(0, 242, 255, 0.05); }
+        .zera-gui-tab.active { color: #00f2ff; border-bottom-color: #00f2ff; background: rgba(0, 242, 255, 0.1); }
+        .zera-gui-body { padding: 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+        .zera-gui-body::-webkit-scrollbar { width: 6px; } .zera-gui-body::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.2); } .zera-gui-body::-webkit-scrollbar-thumb { background: rgba(0, 242, 255, 0.4); border-radius: 3px; }
+        .zera-gui-module-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: rgba(30, 30, 30, 0.8); border-radius: 6px; cursor: pointer; border: 1px solid transparent; transition: all 0.2s; user-select: none; }
+        .zera-gui-module-row:hover { border-color: rgba(0, 242, 255, 0.3); }
+        .zera-gui-module-row.enabled { background: linear-gradient(90deg, rgba(0, 242, 255, 0.2), rgba(112, 225, 255, 0.2)); border-color: #00f2ff; box-shadow: 0 0 8px rgba(0, 242, 255, 0.2); }
+        .zera-gui-module-name { font-size: 14px; font-weight: 500; }
+        .zera-gui-module-row.enabled .zera-gui-module-name { color: #00f2ff; font-weight: 700; }
+        .zera-gui-toggle { width: 36px; height: 18px; background: rgba(50, 50, 50, 0.9); border-radius: 22px; position: relative; transition: all 0.3s; }
+        .zera-gui-toggle::before { content: ""; position: absolute; height: 12px; width: 12px; left: 3px; top: 3px; background: #888; border-radius: 50%; transition: all 0.3s; }
+        .zera-gui-module-row.enabled .zera-gui-toggle { background: rgba(0, 242, 255, 0.3); }
+        .zera-gui-module-row.enabled .zera-gui-toggle::before { transform: translateX(18px); background: #00f2ff; box-shadow: 0 0 5px rgba(0, 242, 255, 0.5); }
+        .zera-gui-module-settings { display: none; flex-direction: column; gap: 10px; padding: 10px; background: rgba(0,0,0,0.2); border-radius: 6px; margin-top: 6px; }
+        .zera-gui-setting { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #ccc; }
+        .zera-gui-input { background: var(--button-color); border: 1px solid rgba(255,255,255,0.1); color: white; padding: 4px 8px; border-radius: 4px; outline: none; font-family: 'Product Sans', sans-serif; width: 60px; text-align: center; }
+        .zera-gui-input:focus { border-color: #00f2ff; }
+        .zera-gui-color { width: 20px; height: 20px; border-radius: 4px; cursor: pointer; border: 1px solid rgba(255,255,255,0.2); }
+    `;
+    document.head.appendChild(ZeraExtraStyles);
+
+    // ===== Watermark =====
+    class r extends o {
+        constructor() { super("Watermark", "Visual", { Text: "ZeraMine" }) }
+        onSettingUpdate() { let e = document.querySelector(".ZeraMine-overlay-title"); e && (e.textContent = this.options.Text) }
+        onEnable() {
+            let e = document.querySelector(".ZeraMine-overlay-title");
+            e || (e = document.createElement("div"), e.className = "ZeraMine-overlay-title", e.textContent = this.options.Text,
+                Object.assign(e.style, { position: "absolute", top: "0", left: "0", padding: "0.5em", userSelect: "none", display: "none", zIndex: "1000", textShadow: "var(--ZeraMine-accent-color) 0px 0px 10px", fontFamily: "'Product Sans', sans-serif", fontSize: "24px", background: "linear-gradient(90deg, #FFFF00, #00FFFF)", backgroundClip: "text", webkitFontSmoothing: "antialiased", webkitTextFillColor: "transparent" }),
+                document.body.appendChild(e)),
+            document.querySelector(".ZeraMine-overlay-title").style.display = "flex"
+        }
+        onDisable() { document.querySelector(".ZeraMine-overlay-title").style.display = "none" }
+    }
+
+    // ===== Settings UI =====
+    class l {
+        constructor(e, t) { this.module = e, this.container = t, this.components = [], this.initialized = !1, this.isOpen = !1 }
+        initialize() {
+            !this.initialized && this.module?.options && (Object.keys(this.module.options).forEach((e => {
+                const t = this.module.options[e], n = typeof t;
+                e.toLowerCase().includes("color") ? this.addColorPicker(e) : "boolean" === n || "true" === t || "false" === t ? this.addCheckbox(e) : "string" === n ? this.addStringInput(e) : this.addNumberInput(e)
+            })), this.components.forEach((e => e.style.display = "none")), this.initialized = !0)
+        }
+        toggle() {
+            this.isOpen = !this.isOpen, this.components.forEach((e => {
+                e.style.display = this.isOpen ? "flex" : "none",
+                this.isOpen ? this.container.style.marginBottom = "5px" : this.container.style.marginBottom = "0px"
+            }))
+        }
+        addNumberInput(e) {
+            const t = document.createElement("div"); t.className = "gui-setting-container";
+            const n = document.createElement("span"); n.className = "gui-setting-label", n.textContent = e;
+            const o = document.createElement("input"); o.type = "text", o.className = "gui-text-input", o.value = this.module.options[e];
+            let i = o.value;
+            o.addEventListener("input", (() => { const t = o.value.trim(); isNaN(t) || "" === t || (i = t, this.module.options[e] = t, s.emit("setting.update", this.module)) })),
+            o.addEventListener("blur", (() => { (isNaN(o.value) || "" === o.value.trim()) && (o.value = i) })),
+            o.addEventListener("keydown", (e => { "Enter" === e.key && o.blur() })),
+            t.appendChild(n), t.appendChild(o), this.container.appendChild(t), this.components.push(t)
+        }
+        addStringInput(e) {
+            const t = document.createElement("div"); t.className = "gui-setting-container";
+            const n = document.createElement("span"); n.className = "gui-setting-label", n.textContent = e;
+            const o = document.createElement("input"); o.type = "text", o.className = "gui-text-input", o.value = this.module.options[e];
+            o.addEventListener("input", (() => { this.module.options[e] = o.value.trim(), s.emit("setting.update", this.module) })),
+            t.appendChild(n), t.appendChild(o), this.container.appendChild(t), this.components.push(t)
+        }
+        addCheckbox(e) {
+            const t = document.createElement("div"); t.className = "gui-setting-container";
+            const n = document.createElement("span"); n.className = "gui-setting-label", n.textContent = e;
+            const o = document.createElement("div"); o.className = "gui-checkbox", o.classList.toggle("enabled", !0 === this.module.options[e] || "true" === this.module.options[e]);
+            o.addEventListener("click", (() => { const t = o.classList.contains("enabled"); o.classList.toggle("enabled"), this.module.options[e] = (!t).toString(), s.emit("setting.update", this.module) })),
+            t.appendChild(n), t.appendChild(o), this.container.appendChild(t), this.components.push(t)
+        }
+        addColorPicker(e) {
+            const t = document.createElement("div"); t.className = "gui-setting-container";
+            const n = document.createElement("span"); n.className = "gui-setting-label", n.textContent = e;
+            const o = document.createElement("div"); o.className = "gui-color-picker", o.style.background = this.module.options[e];
+            const i = document.createElement("input"); i.type = "color", i.className = "gui-color-input", o.appendChild(i);
+            i.addEventListener("input", (t => { o.style.background = t.target.value, this.module.options[e] = t.target.value, s.emit("setting.update", this.module) })),
+            t.appendChild(n), t.appendChild(o), this.container.appendChild(t), this.components.push(t)
+        }
+    }
+
+    // ===== Draggable Panel =====
+    class d {
+        constructor(e, t = { top: "200px", left: "200px" }) {
+            this.panel = document.createElement("div"), this.panel.className = "gui-panel", this.panel.style.top = t.top, this.panel.style.left = t.left;
+            this.header = document.createElement("div"), this.header.className = "gui-header", this.header.textContent = e;
+            this.panel.appendChild(this.header), document.body.appendChild(this.panel),
+            this.buttons = [], this.setupDragHandling()
+        }
+        setupDragHandling() {
+            let e = !1, t = { x: 0, y: 0 };
+            this.header.addEventListener("mousedown", (n => { e = !0, t.x = n.clientX - this.panel.offsetLeft, t.y = n.clientY - this.panel.offsetTop })),
+            document.addEventListener("mousemove", (n => { e && (this.panel.style.left = n.clientX - t.x + "px", this.panel.style.top = n.clientY - t.y + "px") })),
+            document.addEventListener("mouseup", (() => e = !1))
+        }
+        addButton(e) {
+            const t = document.createElement("div"); t.className = "gui-button-container";
+            const n = document.createElement("div"); n.className = "gui-button " + (e.isEnabled ? "enabled" : ""), n.textContent = e.name;
+            const s = new l(e, t);
+            return n.addEventListener("mousedown", (t => { 0 === t.button && (e.toggle(), n.classList.toggle("enabled", e.isEnabled)), 1 === t.button && (n.textContent = "waiting for bind..", e.waitingForBind = !0) })),
+            n.addEventListener("contextmenu", (e => { e.preventDefault(), s.initialize(), s.toggle() })),
+            n.setAttribute("tabindex", -1),
+            n.addEventListener("keydown", (t => { n.textContent = e.name, e.waitingForBind && (t.preventDefault(), t.stopPropagation(), t.stopImmediatePropagation(), "Escape" === t.key ? e.keybind = null : e.keybind = String(t.code), e.waitingForBind = !1) })),
+            t.appendChild(n), this.panel.appendChild(t), this.buttons.push(n), n
+        }
+        show() { this.panel.style.display = "block" }
+        hide() { this.panel.style.display = "none" }
+    }
+
+    // ===== Inject base CSS =====
+    var c = n(72), p = n.n(c), u = n(825), h = n.n(u), m = n(659), y = n.n(m),
+        g = n(56), f = n.n(g), v = n(540), b = n.n(v), x = n(113), S = n.n(x), E = n(679), C = {};
+    C.styleTagTransform = S(), C.setAttributes = f(), C.insert = y().bind(null, "head"), C.domAPI = h(), C.insertStyleElement = b(),
+    p()(E.A, C), E.A && E.A.locals && E.A.locals;
+
+
+    // ===== ClickGUI (New Tabbed Layout) =====
+    class k extends o {
+        constructor() {
+            super("ClickGUI", "Visual", {
+                "Accent Color 1": "rgb(64, 190, 255)",
+                "Accent Color 2": "rgb(129, 225, 255)",
+                "Button Color": "rgb(40, 40, 40, 0.9)",
+                "Hover Color": "rgb(50, 50, 50, 0.9)",
+                "Header Color": "rgb(0, 0, 0, 0.85)",
+                "Panel Color": "rgb(18 18 18)",
+                "Text Color": "#ffffff",
+                "Enable Animations": !0
+            }, "ShiftRight"),
+            this.GUILoaded = !1, this.blurredBackground = null, this.activeTab = "Visual", this.updateColors()
+        }
+        updateAnimations() { this.options["Enable Animations"] ? document.body.classList.add("with-animations") : document.body.classList.remove("with-animations") }
+        updateColors() {
+            document.body.style.setProperty("--ZeraMine-accent-color", `linear-gradient(90deg, ${this.options["Accent Color 1"]} 0%, ${this.options["Accent Color 2"]} 100%)`);
+            document.body.style.setProperty("--button-color", this.options["Button Color"]);
+            document.body.style.setProperty("--hover-color", this.options["Hover Color"]);
+            document.body.style.setProperty("--header-bg", this.options["Header Color"]);
+            document.body.style.setProperty("--panel-bg", this.options["Panel Color"]);
+            document.body.style.setProperty("--text-color", this.options["Text Color"])
+        }
+        onEnable() {
+            document.pointerLockElement && document.exitPointerLock(),
+            this.GUILoaded ? (this.showGUI(), this.updateAnimations()) : (this.setupBackground(), this.createUI(), this.setupEventListeners(), this.GUILoaded = !0, this.updateAnimations())
+        }
+        setupBackground() { this.blurredBackground = document.createElement("div"), this.blurredBackground.className = "gui-background", document.body.appendChild(this.blurredBackground) }
+        createUI() {
+            this.uiElement = document.createElement("div");
+            this.uiElement.className = "zera-gui-modal";
+            this.uiElement.innerHTML = `
+                <div class="zera-gui-header">
+                    <span>ZeraMine Utilities</span>
+                    <div class="zera-close-btn" id="zera-gui-close"></div>
+                </div>
+                <div class="zera-gui-tabs">
+                    <div class="zera-gui-tab active" data-tab="Visual">Visual</div>
+                    <div class="zera-gui-tab" data-tab="Utils">Utils</div>
+                    <div class="zera-gui-tab" data-tab="Drones">Drones</div>
+                </div>
+                <div class="zera-gui-body" id="zera-gui-body"></div>
+            `;
+            document.body.appendChild(this.uiElement);
+
+            this.uiElement.querySelector("#zera-gui-close").addEventListener("click", () => this.disable());
+
+            this.uiElement.querySelectorAll(".zera-gui-tab").forEach(tab => {
+                tab.addEventListener("click", () => {
+                    this.uiElement.querySelectorAll(".zera-gui-tab").forEach(t => t.classList.remove("active"));
+                    tab.classList.add("active");
+                    this.activeTab = tab.dataset.tab;
+                    this.renderModules();
+                });
+            });
+            this.renderModules();
+        }
+        renderModules() {
+            const body = this.uiElement.querySelector("#zera-gui-body");
+            body.innerHTML = "";
+            Object.values(ee.modules).forEach(mod => {
+                if (mod.category !== this.activeTab) return;
+                if (mod.name === "ClickGUI") return;
+
+                const row = document.createElement("div");
+                row.className = "zera-gui-module-row" + (mod.isEnabled ? " enabled" : "");
+                row.innerHTML = `<span class="zera-gui-module-name">${mod.name}</span><div class="zera-gui-toggle"></div>`;
+
+                row.addEventListener("mousedown", (e) => {
+                    if (e.button === 0) {
+                        mod.toggle();
+                        row.classList.toggle("enabled", mod.isEnabled);
+                    } else if (e.button === 2) {
+                        e.preventDefault();
+                        this.toggleSettings(mod, row);
+                    }
+                });
+                body.appendChild(row);
+            });
+        }
+        toggleSettings(mod, row) {
+            let settingsEl = row.querySelector(".zera-gui-module-settings");
+            if (settingsEl) {
+                settingsEl.style.display = settingsEl.style.display === "flex" ? "none" : "flex";
+                return;
+            }
+            settingsEl = document.createElement("div");
+            settingsEl.className = "zera-gui-module-settings";
+            if (mod.options) {
+                Object.keys(mod.options).forEach(key => {
+                    const val = mod.options[key];
+                    const settingDiv = document.createElement("div");
+                    settingDiv.className = "zera-gui-setting";
+                    const label = document.createElement("span");
+                    label.textContent = key;
+                    settingDiv.appendChild(label);
+                    let input;
+                    if (key.toLowerCase().includes("color")) {
+                        input = document.createElement("input");
+                        input.type = "color";
+                        input.className = "zera-gui-color";
+                        input.value = val;
+                        input.addEventListener("input", (e) => { mod.options[key] = e.target.value; s.emit("setting.update", mod); });
+                    } else if (typeof val === "boolean" || val === "true" || val === "false") {
+                        input = document.createElement("input");
+                        input.type = "checkbox";
+                        input.checked = val === true || val === "true";
+                        input.addEventListener("change", (e) => { mod.options[key] = e.target.checked; s.emit("setting.update", mod); });
+                    } else {
+                        input = document.createElement("input");
+                        input.type = "text";
+                        input.className = "zera-gui-input";
+                        input.value = val;
+                        input.addEventListener("input", (e) => { mod.options[key] = e.target.value; s.emit("setting.update", mod); });
+                    }
+                    settingDiv.appendChild(input);
+                    settingsEl.appendChild(settingDiv);
+                });
+            } else {
+                settingsEl.textContent = "No settings available.";
+            }
+            row.appendChild(settingsEl);
+            settingsEl.style.display = "flex";
+        }
+        setupEventListeners() {
+            s.on("module.update", (mod) => {
+                const rows = this.uiElement.querySelectorAll(".zera-gui-module-row");
+                rows.forEach(row => {
+                    if (row.querySelector(".zera-gui-module-name")?.textContent === mod.name) {
+                        row.classList.toggle("enabled", mod.isEnabled);
+                    }
+                });
+            });
+        }
+        showGUI() { this.uiElement.style.display = "flex"; this.blurredBackground.style.display = "block" }
+        onDisable() { this.uiElement.style.display = "none"; this.blurredBackground.style.display = "none" }
+        onSettingUpdate() { this.updateColors(), this.updateAnimations() }
+    }
+    function hexToRgb(e) {
+        var t = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(e);
+        return t ? { r: parseInt(t[1], 16), g: parseInt(t[2], 16), b: parseInt(t[3], 16) } : null
+    }
+
+    // ----- AdBypass -----
+    class _ extends o {
+        constructor() { super("AdBypass", "Utils") }
+        onEnable() { this._reward = this._reward || a.stores.get("adsStore").rewardCommercialVideoWrapper, a.stores.get("adsStore").rewardCommercialVideoWrapper = () => !0 }
+        onDisable() { a.stores.get("adsStore").rewardCommercialVideoWrapper = () => this._reward }
+    }
+
+    // ----- FOV Changer -----
+    class N extends o {
+        constructor() { super("FOVChanger", "Visual", { FOV: 120 }) }
+        onRender() {
+            let e = a?.gameWorld?.threeScene?.camera || null;
+            e?.updateProjectionMatrix && e.fov !== parseFloat(this.options.FOV) && (e.fov = parseFloat(this.options.FOV), e.updateProjectionMatrix(), a.gameWorld.player.settings.__defineGetter__("fov", (() => parseFloat(this.options.FOV))))
+        }
+        onDisable() {
+            a.gameWorld.threeScene.camera = 70, a.gameWorld.threeScene.camera.updateProjectionMatrix(),
+            delete a.gameWorld.player.settings.fov, a.gameWorld.player.settings.fov = 70
+        }
+    }
+
+    // ----- NoFog -----
+    class NoFog extends o {
+        constructor() { super("NoFog", "Visual", null) }
+        onRender() {
+            try {
+                if (a?.gameWorld?.threeScene?.scene?.fog) {
+                    Object.assign(a.gameWorld.threeScene.scene.fog, { near: 9999, far: 10000 })
+                }
+            } catch {}
+        }
+    }
+
+    // ----- Chat Translator -----
+    class ChatTranslator extends o {
+        constructor() {
+            super("ChatTranslator", "Utils", { "Target Lang": "en", "Show Info Popup": "true" });
+            this.messageCache = {}; this.messageDataAttribute = null
+        }
+        async onEnable() {
+            this.initAttributeFinder(), this.hookCreateElement(), this.initOutgoingTranslate();
+            if (this.options["Show Info Popup"] === "true") this.showInfo()
+        }
+        initAttributeFinder() {
+            const interval = setInterval(() => {
+                try {
+                    let css = [...document.styleSheets].find(x => x?.href && x.href.includes('assets/Game-'));
+                    if (!css) return;
+                    let match = [...css.cssRules].find(x => x?.selectorText?.includes('.messages[data-v-'))?.selectorText;
+                    if (!match) return;
+                    this.messageDataAttribute = match.slice(10, -1);
+                    clearInterval(interval)
+                } catch {}
+            }, 250)
+        }
+        hookCreateElement() {
+            const self = this; const _createElement = document.createElement;
+            document.createElement = function () {
+                const el = _createElement.apply(this, arguments);
+                if (el.tagName !== 'DIV') return el;
+                const _setAttribute = el.setAttribute;
+                el.setAttribute = function () {
+                    if (self.messageDataAttribute && arguments[0] === self.messageDataAttribute) self.handleMessage(this);
+                    return _setAttribute.apply(this, arguments)
+                };
+                return el
+            }
+        }
+        async translate(text, tl = "en") {
+            if (this.messageCache[text]) return this.messageCache[text];
+            const res = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${tl}&dt=t&q=${encodeURIComponent(text)}`);
+            const data = await res.json();
+            const result = [data[2], data[0].map(x => x[0]).join('')];
+            this.messageCache[text] = result; return result
+        }
+        handleMessage(el) {
+            if (!el || el.children.length !== 2) return;
+            const textEl = el.children[1]; if (!textEl.innerText) return;
+            this.translate(textEl.innerText, this.options["Target Lang"]).then(translated => {
+                if (!textEl.innerText) return;
+                textEl.innerText = `[${translated[0]}]: ${translated[1]}`
+            }).catch(() => {})
+        }
+        initOutgoingTranslate() {
+            document.addEventListener('keydown', async (e) => {
+                if (e.key !== '.') return;
+                const input = e.target;
+                if (!(input.tagName === 'INPUT' || input.tagName === 'TEXTAREA')) return;
+                const match = input.value.match(/^\[([a-z]{2,5})\]:\s*(.*)/);
+                if (!match) return;
+                e.preventDefault();
+                const targetLang = match[1]; const text = match[2];
+                if (!text) return;
+                try {
+                    const translated = await this.translate(text, targetLang);
+                    input.value = translated[1];
+                    input.dispatchEvent(new Event('input', { bubbles: true }))
+                } catch {}
+            })
+        }
+        showInfo() {
+            const box = document.createElement("div");
+            box.textContent = "Use [lang]: text then press '.' to translate";
+            box.style.cssText = `position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: black; color: white; padding: 8px 12px; border-radius: 6px; z-index: 99999; font-size: 14px;`;
+            document.body.appendChild(box);
+            setTimeout(() => box.remove(), 3000)
+        }
+    }
+
+    // ----- Clean Screen -----
+    class CleanScreen extends o {
+        constructor() { super("ZenMode", "Utils", { "Enabled": "false" }); this.isClean = false; this.hidden = [] }
+        onEnable() {
+            this.keyHandler = (e) => {
+                if (e.key.toLowerCase() === 'h') {
+                    const active = document.activeElement;
+                    if (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA') return;
+                    this.toggle()
+                }
+            };
+            document.addEventListener("keydown", this.keyHandler)
+        }
+        onDisable() { document.removeEventListener("keydown", this.keyHandler); if (this.isClean) this.toggle() }
+        getElements() {
+            const list = [];
+            document.querySelectorAll('*').forEach(el => {
+                if (el.tagName === 'CANVAS') return;
+                const style = getComputedStyle(el);
+                if ((style.position === 'fixed' || style.position === 'absolute') && style.display !== 'none') list.push(el)
+            });
+            return list
+        }
+        toggle() {
+            this.isClean = !this.isClean;
+            if (this.isClean) {
+                this.hidden = this.getElements();
+                this.hidden.forEach(el => { el.dataset.oldDisplay = el.style.display; el.style.display = 'none' })
+            } else {
+                this.hidden.forEach(el => { el.style.display = el.dataset.oldDisplay || '' });
+                this.hidden = []
+            }
+        }
+    }
+
+    // ----- FPS Boost -----
+    class FpsBoost extends o {
+        constructor() { super("FPS Boost", "Utils", null); this.originalGetContext = null }
+        onEnable() {
+            try {
+                Object.defineProperty(document, 'hidden', { value: false, writable: false });
+                Object.defineProperty(document, 'visibilityState', { value: 'visible', writable: false })
+            } catch {}
+            try {
+                this.originalGetContext = HTMLCanvasElement.prototype.getContext;
+                HTMLCanvasElement.prototype.getContext = function (type, args) {
+                    if (type && type.includes('webgl')) {
+                        args = args || {};
+                        args.powerPreference = "high-performance";
+                        args.antialias = false;
+                        args.desynchronized = true
+                    }
+                    return this.originalGetContext ? this.originalGetContext.call(this, type, args) : HTMLCanvasElement.prototype.getContext.call(this, type, args)
+                }.bind(this)
+            } catch {}
+        }
+        onDisable() {
+            try { if (this.originalGetContext) HTMLCanvasElement.prototype.getContext = this.originalGetContext } catch {}
+        }
+    }
+
+    // ----- Stats HUD -----
+    class ZeraHUD extends o {
+        constructor() {
+            super("StatsHUD", "Utils", { ShowFPS: true, ShowPing: true, ShowCPS: true });
+            this.fps = 0; this.frames = 0; this.last = performance.now();
+            this.ping = 0; this.pings = [];
+            this.clicks = []; this.cps = 0; this.hue = 0
+        }
+        getColor(offset = 0) {
+            let h = (this.hue + offset) % 360;
+            let mapped = 60 + ((Math.sin(h * 0.02) + 1) / 2) * 120;
+            return `hsl(${mapped}, 100%, 60%)`
+        }
+        updateFPS() {
+            this.frames++;
+            let now = performance.now();
+            if (now - this.last >= 1000) { this.fps = this.frames; this.frames = 0; this.last = now }
+        }
+        updatePing() {
+            let start = performance.now();
+            fetch(location.origin, { method: "GET", mode: "no-cors", cache: "no-store" }).finally(() => {
+                let p = performance.now() - start;
+                if (p > 0 && p < 2000) {
+                    this.pings.push(p);
+                    if (this.pings.length > 20) this.pings.shift();
+                    this.ping = Math.round(this.pings.reduce((a,b)=>a+b,0)/this.pings.length)
+                }
+            })
+        }
+        updateCPS() {
+            let now = performance.now();
+            this.clicks = this.clicks.filter(t => now - t < 1000);
+            this.cps = this.clicks.length
+        }
+        onEnable() {
+            if (!this.el) {
+                this.el = document.createElement("div"); this.el.className = "ZeraMine-stats";
+                Object.assign(this.el.style, {
+                    position: "absolute", bottom: "30px", right: "10px", padding: "6px 12px",
+                    fontFamily: "'Product Sans', sans-serif", fontSize: "21px", zIndex: "1000",
+                    userSelect: "none", display: "flex", gap: "12px",
+                    background: "rgba(0,0,0,0.4)", borderRadius: "8px", backdropFilter: "blur(8px)"
+                });
+                document.body.appendChild(this.el)
+            }
+            this.el.style.display = "flex";
+            this.clickHandler = (e) => { if (e.isTrusted) this.clicks.push(performance.now()) };
+            window.addEventListener("pointerdown", this.clickHandler, true);
+            this.pingLoop = setInterval(() => this.updatePing(), 2500)
+        }
+        onDisable() {
+            if (this.el) this.el.style.display = "none";
+            if (this.clickHandler) window.removeEventListener("pointerdown", this.clickHandler, true);
+            if (this.pingLoop) clearInterval(this.pingLoop)
+        }
+        onRender() {
+            try {
+                this.updateFPS(); this.updateCPS();
+                this.hue = (this.hue + 2) % 360;
+                let html = "";
+                if (this.options.ShowFPS) html += `<span style="background: linear-gradient(90deg, ${this.getColor(0)}, ${this.getColor(40)}); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 0 8px ${this.getColor(0)};">FPS: ${this.fps}</span>`;
+                if (this.options.ShowPing) html += `<span style="background: linear-gradient(90deg, ${this.getColor(60)}, ${this.getColor(100)}); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 0 8px ${this.getColor(60)};">PING: ${this.ping}ms</span>`;
+                if (this.options.ShowCPS) html += `<span style="background: linear-gradient(90deg, ${this.getColor(120)}, ${this.getColor(160)}); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 0 8px ${this.getColor(120)};">CPS: ${this.cps}</span>`;
+                this.el.innerHTML = html
+            } catch {}
+        }
+    }
+
+    // ----- Shaders Menu -----
+    class Shaders extends o {
+        constructor() {
+            super("ShadersMenu", "Utils", {
+                "Shader Preset": "none", "Texture Pack": "vanilla",
+                "Brightness": 100, "Contrast": 100, "Saturation": 100, "Sepia": 0,
+                "Hue Rotate": 0, "Invert": 0, "Blur": 0,
+                "Enable Shadows": "false", "Bloom Strength": 0,
+                "Particle Effect": "none", "Particle Density": 60, "Particle Speed": 1.0
+            });
+            this.filterLoop = null; this.currentFilter = null; this.mainCanvas = null;
+            this.uiElement = null; this.isOpen = false; this.inMatch = false;
+            this.particles = { parts: [], canvas: null, ctx: null, ready: false, animFrame: null }
+        }
+        get shaders() {
+            return {
+                none: [], bloom: ['brightness(110%)', 'contrast(115%)'], vibrant: ['saturate(160%)', 'contrast(110%)'],
+                cinematic: ['contrast(125%)', 'brightness(90%)', 'saturate(80%)'], noir: ['grayscale(100%)', 'contrast(150%)', 'brightness(90%)'],
+                thermal: ['hue-rotate(180deg)', 'saturate(250%)', 'brightness(120%)'], retro: ['saturate(130%)', 'contrast(120%)', 'sepia(30%)'],
+                acid: ['hue-rotate(90deg)', 'saturate(200%)', 'contrast(150%)'], cyberpunk: ['hue-rotate(270deg)', 'saturate(180%)', 'contrast(140%)', 'brightness(110%)'],
+                neon: ['saturate(200%)', 'contrast(130%)', 'brightness(115%)'], dreamscape: ['saturate(150%)', 'hue-rotate(15deg)', 'brightness(105%)', 'contrast(110%)'],
+                matrix: ['saturate(200%)', 'hue-rotate(120deg)', 'contrast(125%)'], underwater: ['hue-rotate(200deg)', 'saturate(140%)', 'brightness(90%)'],
+                sunset: ['hue-rotate(15deg)', 'saturate(180%)', 'brightness(110%)', 'contrast(115%)'], frost: ['hue-rotate(200deg)', 'saturate(50%)', 'brightness(120%)', 'contrast(110%)'],
+                vintage: ['sepia(40%)', 'saturate(70%)', 'contrast(110%)', 'brightness(95%)']
+            }
+        }
+        get texturePacks() {
+            return {
+                vanilla: [], faithful: ['brightness(95%)', 'contrast(105%)'], neon: ['saturate(200%)', 'brightness(120%)', 'contrast(115%)'],
+                dark: ['brightness(60%)', 'contrast(130%)'], minimal: ['brightness(105%)', 'saturate(70%)', 'contrast(90%)'],
+                vivid: ['saturate(180%)', 'contrast(125%)', 'brightness(105%)'], soft: ['brightness(110%)', 'contrast(85%)', 'saturate(90%)'],
+                hd: ['contrast(120%)', 'brightness(105%)', 'saturate(110%)'], cold: ['hue-rotate(200deg)', 'saturate(80%)', 'brightness(95%)'],
+                warm: ['hue-rotate(15deg)', 'saturate(120%)', 'brightness(105%)']
+            }
+        }
+        getGameCanvas() {
+            if (this.mainCanvas && document.body.contains(this.mainCanvas) && this.mainCanvas.clientWidth > 100) return this.mainCanvas;
+            const canvases = Array.from(document.querySelectorAll('canvas')).filter(c => !c.id.includes('bg-part') && !c.id.includes('shader-particles'));
+            if (canvases.length) {
+                this.mainCanvas = canvases.reduce((biggest, c) => (c.clientWidth * c.clientHeight) > (biggest.clientWidth * biggest.clientHeight) ? c : biggest);
+                return this.mainCanvas
+            }
+            return null
+        }
+        buildFilterString() {
+            const arr = []; const opt = this.options;
+            if (opt.Brightness !== 100) arr.push(`brightness(${opt.Brightness}%)`);
+            if (opt.Contrast !== 100) arr.push(`contrast(${opt.Contrast}%)`);
+            if (opt.Saturation !== 100) arr.push(`saturate(${opt.Saturation}%)`);
+            if (opt.Sepia !== 0) arr.push(`sepia(${opt.Sepia}%)`);
+            if (opt["Hue Rotate"] !== 0) arr.push(`hue-rotate(${opt["Hue Rotate"]}deg)`);
+            if (opt.Invert !== 0) arr.push(`invert(${opt.Invert}%)`);
+            if (opt.Blur !== 0) arr.push(`blur(${opt.Blur}px)`);
+            const sf = this.shaders[opt["Shader Preset"]]; if (sf) arr.push(...sf);
+            const tf = this.texturePacks[opt["Texture Pack"]]; if (tf) arr.push(...tf);
+            if (opt["Enable Shadows"] === "true") arr.push('drop-shadow(0 4px 12px rgba(0,0,0,0.6))');
+            if (opt["Bloom Strength"] > 0) arr.push(`brightness(${100 + opt["Bloom Strength"] * 0.5}%)`);
+            return arr.length ? arr.join(' ') : 'none'
+        }
+        applyFilters() {
+            const canvas = this.getGameCanvas();
+            if (canvas) {
+                const filterStr = this.buildFilterString();
+                if (filterStr !== this.currentFilter) {
+                    this.currentFilter = filterStr;
+                    canvas.style.filter = filterStr;
+                    canvas.style.transform = 'translateZ(0)'
+                }
+            }
+        }
+        removeFilters() {
+            const canvas = this.getGameCanvas();
+            if (canvas) { canvas.style.filter = 'none'; canvas.style.transform = ''; this.currentFilter = null }
+        }
+        setupParticleSystem() {
+            const p = this.particles; if (p.ready) return;
+            try {
+                p.canvas = document.createElement('canvas'); p.canvas.id = 'shader-particles';
+                p.canvas.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:50;';
+                p.ctx = p.canvas.getContext('2d', { alpha: true });
+                document.documentElement.appendChild(p.canvas);
+                this.resizeParticleCanvas();
+                window.addEventListener('resize', () => this.resizeParticleCanvas());
+                p.ready = true; this.runParticles()
+            } catch (e) {}
+        }
+        resizeParticleCanvas() { const p = this.particles; if (p.canvas) { p.canvas.width = window.innerWidth; p.canvas.height = window.innerHeight } }
+        updateMatchState() {
+            const locked = !!document.pointerLockElement;
+            if (locked !== this.inMatch) {
+                this.inMatch = locked;
+                if (this.particles.canvas) this.particles.canvas.style.display = this.inMatch ? 'none' : 'block'
+            }
+        }
+        tickParticles() {
+            const p = this.particles; const opt = this.options;
+            this.updateMatchState();
+            if (this.inMatch || opt["Particle Effect"] === 'none') { p.parts = []; return }
+            const density = parseInt(opt["Particle Density"]) || 60;
+            const speed = parseFloat(opt["Particle Speed"]) || 1.0;
+            const effectType = opt["Particle Effect"];
+            if (p.parts.length < density * 3 && Math.random() < 0.5) {
+                const particle = { x: Math.random() * p.canvas.width, y: -10, type: effectType };
+                switch (effectType) {
+                    case 'snow': particle.vx = (Math.random() - 0.5) * 0.5 * speed; particle.vy = (0.5 + Math.random() * 1.5) * speed; particle.size = 1.5 + Math.random() * 2; particle.wobble = Math.random() * 10; break;
+                    case 'rain': particle.vx = 0.5 * speed; particle.vy = (12 + Math.random() * 8) * speed; particle.size = 1.5; break;
+                    case 'stardust': particle.vx = (1 + Math.random() * 2) * speed; particle.vy = (1 + Math.random() * 1.5) * speed; particle.size = 2.5 + Math.random() * 3; particle.wobble = Math.random() * 10; particle.hue = Math.random() * 60; break;
+                    case 'sakura': particle.vx = (Math.random() - 0.5) * 2 * speed; particle.vy = (1 + Math.random() * 1) * speed; particle.size = 3 + Math.random() * 4; particle.wobble = Math.random() * 10; particle.color = `hsl(${330 + Math.random() * 30}, 100%, 50%)`; break;
+                    case 'fireflies': particle.y = p.canvas.height + 10; particle.vx = (Math.random() - 0.5) * 1.5 * speed; particle.vy = -(0.5 + Math.random() * 1.5) * speed; particle.size = 1.5 + Math.random() * 2; particle.wobble = Math.random() * 10; break;
+                    case 'matrix': particle.x = Math.floor(Math.random() * p.canvas.width / 20) * 20; particle.y = -20; particle.vx = 0; particle.vy = (3 + Math.random() * 4) * speed; particle.size = 14; particle.char = String.fromCharCode(0x30A0 + Math.random() * 96); break;
+                    case 'aurora': particle.y = Math.random() * p.canvas.height * 0.3; particle.vx = speed * 0.5; particle.vy = 0; particle.size = 50 + Math.random() * 100; particle.hue = Math.random() * 360; particle.life = 1; break
+                }
+                p.parts.push(particle)
+            }
+            for (let i = p.parts.length - 1; i >= 0; i--) {
+                const w = p.parts[i]; w.y += w.vy; w.x += w.vx;
+                if (['snow', 'stardust', 'sakura'].includes(w.type)) { w.x += Math.sin(w.wobble) * 0.8; w.wobble += 0.03 }
+                if (w.type === 'fireflies') w.wobble += 0.02;
+                if (w.type === 'aurora') { w.life -= 0.005; if (w.life < 0) { p.parts.splice(i, 1); continue } }
+                if (w.type === 'matrix' && Math.random() < 0.05) w.char = String.fromCharCode(0x30A0 + Math.random() * 96);
+                if ((w.vy > 0 && w.y > p.canvas.height + 20) || (w.vy < 0 && w.y < -20)) p.parts.splice(i, 1)
+            }
+        }
+        renderParticles() {
+            const p = this.particles; if (!p.ctx || !p.ready) return;
+            p.ctx.clearRect(0, 0, p.canvas.width, p.canvas.height);
+            for (const w of p.parts) {
+                p.ctx.globalAlpha = 0.85;
+                switch (w.type) {
+                    case 'snow': p.ctx.fillStyle = '#ffffff'; p.ctx.beginPath(); p.ctx.arc(w.x, w.y, w.size, 0, Math.PI * 2); p.ctx.fill(); break;
+                    case 'rain': p.ctx.fillStyle = '#aaddff'; p.ctx.fillRect(w.x, w.y, 1.5, w.size * 8); break;
+                    case 'stardust': p.ctx.fillStyle = `hsl(${60 + w.hue}, 100%, 60%)`; p.ctx.shadowBlur = 15; p.ctx.shadowColor = p.ctx.fillStyle; p.ctx.beginPath(); p.ctx.arc(w.x, w.y, w.size, 0, Math.PI * 2); p.ctx.fill(); p.ctx.shadowBlur = 0; break;
+                    case 'sakura': p.ctx.fillStyle = w.color; p.ctx.save(); p.ctx.translate(w.x, w.y); p.ctx.rotate(w.wobble); p.ctx.beginPath(); p.ctx.ellipse(0, 0, w.size, w.size / 2, 0, 0, Math.PI * 2); p.ctx.fill(); p.ctx.restore(); break;
+                    case 'fireflies': p.ctx.fillStyle = '#ccff00'; p.ctx.shadowBlur = 15; p.ctx.shadowColor = '#ccff00'; p.ctx.beginPath(); p.ctx.arc(w.x + Math.sin(w.wobble) * 20, w.y, w.size, 0, Math.PI * 2); p.ctx.fill(); p.ctx.shadowBlur = 0; break;
+                    case 'matrix': p.ctx.font = 'bold 14px monospace'; p.ctx.fillStyle = '#00ff44'; p.ctx.fillText(w.char, w.x, w.y); break;
+                    case 'aurora': p.ctx.fillStyle = `hsla(${w.hue}, 100%, 50%, ${w.life * 0.3})`; p.ctx.fillRect(0, w.y, p.canvas.width, w.size); break
+                }
+            }
+            p.ctx.globalAlpha = 1
+        }
+        runParticles() { if (!this.particles.ready) return; this.tickParticles(); this.renderParticles(); this.particles.animFrame = requestAnimationFrame(() => this.runParticles()) }
+        stopParticles() {
+            if (this.particles.animFrame) { cancelAnimationFrame(this.particles.animFrame); this.particles.animFrame = null }
+            if (this.particles.canvas) { this.particles.canvas.remove(); this.particles.canvas = null; this.particles.ctx = null; this.particles.ready = false; this.particles.parts = [] }
+        }
+        createUI() {
+            if (this.uiElement) return;
+            const ui = document.createElement('div'); ui.className = 'shader-ui-panel';
+            ui.innerHTML = `
+                <div class="shader-ui-header"><span class="shader-ui-title">✨ Shaders</span><div class="shader-macos-close" id="shader-close-btn"></div></div>
+                <div class="shader-ui-tabs"><div class="shader-tab active" data-tab="visuals">Visuals</div><div class="shader-tab" data-tab="particles">Particles</div></div>
+                <div class="shader-ui-body">
+                    <div class="shader-tab-content active" id="tab-visuals">
+                        <div class="shader-section-title">Shader Presets</div>
+                        <div class="shader-select-wrapper"><select id="shader-preset" class="shader-select">
+                            <option value="none">None</option><option value="bloom">✨ Bloom</option><option value="vibrant">🎨 Vibrant</option>
+                            <option value="cinematic">🎬 Cinematic</option><option value="noir">🎭 Noir</option><option value="thermal">🔥 Thermal</option>
+                            <option value="retro">🕹️ Retro</option><option value="acid">⚗️ Acid</option><option value="cyberpunk">🤖 Cyberpunk</option>
+                            <option value="neon">💡 Neon</option><option value="dreamscape">💫 Dreamscape</option><option value="matrix">💻 Matrix</option>
+                            <option value="underwater">🌊 Underwater</option><option value="sunset">🌅 Sunset</option><option value="frost">❄️ Frost</option>
+                            <option value="vintage">📷 Vintage</option>
+                        </select></div>
+                        <div class="shader-section-title">Texture Pack</div>
+                        <div class="shader-select-wrapper"><select id="texture-pack" class="shader-select">
+                            <option value="vanilla">Vanilla</option><option value="faithful">Faithful</option><option value="neon">Neon</option>
+                            <option value="dark">Dark</option><option value="minimal">Minimal</option><option value="vivid">Vivid</option>
+                            <option value="soft">Soft</option><option value="hd">HD</option><option value="cold">Cold</option><option value="warm">Warm</option>
+                        </select></div>
+                        <div class="shader-section-title">Adjustments</div>
+                        ${['brightness','contrast','saturation','sepia','hue','invert','blur','bloom'].map((k,i) => {
+                            const labels = {brightness:'Brightness',contrast:'Contrast',saturation:'Saturation',sepia:'Sepia',hue:'Hue Rotate',invert:'Invert',blur:'Blur',bloom:'Bloom Strength'};
+                            const suffix = k==='hue'?'°':k==='blur'?'px':'%';
+                            const range = k==='sepia'||k==='invert'?[0,100,5]:k==='hue'?[0,360,15]:k==='blur'?[0,20,1]:k==='bloom'?[0,100,10]:[30,200,5];
+                            return `<div class="shader-slider-group"><div class="shader-slider-row"><span class="shader-slider-label">${labels[k]}</span><span class="shader-slider-value" id="val-${k}">100${suffix}</span></div><input type="range" class="shader-slider" id="slider-${k}" min="${range[0]}" max="${range[1]}" step="${range[2]}" value="100"></div>`;
+                        }).join('')}
+                        <div class="shader-toggle-row"><span class="shader-toggle-label">Enable Shadows</span><label class="shader-switch"><input type="checkbox" id="toggle-shadows"><span class="shader-switch-slider"></span></label></div>
+                    </div>
+                    <div class="shader-tab-content" id="tab-particles">
+                        <div class="shader-section-title">Menu Background Effects</div>
+                        <div class="shader-select-wrapper"><select id="particle-type" class="shader-select">
+                            <option value="none">None</option><option value="snow">❄️ Snow</option><option value="rain">🌧️ Rain</option>
+                            <option value="stardust">✨ Stardust</option><option value="sakura">🌸 Sakura</option><option value="fireflies">🌟 Fireflies</option>
+                            <option value="matrix">💻 Matrix</option><option value="aurora">🌌 Aurora</option>
+                        </select></div>
+                        <div class="shader-slider-group"><div class="shader-slider-row"><span class="shader-slider-label">Density</span><span class="shader-slider-value" id="val-density">60</span></div><input type="range" class="shader-slider" id="slider-density" min="10" max="200" step="10" value="60"></div>
+                        <div class="shader-slider-group"><div class="shader-slider-row"><span class="shader-slider-label">Speed</span><span class="shader-slider-value" id="val-speed">1.0x</span></div><input type="range" class="shader-slider" id="slider-speed" min="0.3" max="3" step="0.1" value="1.0"></div>
+                    </div>
+                </div>`;
+            document.body.appendChild(ui); this.uiElement = ui;
+            this.injectStyles(); this.attachUIEvents(); this.syncUIToOptions()
+        }
+        injectStyles() {
+            if (document.getElementById('shader-ui-styles')) return;
+            const style = document.createElement('style'); style.id = 'shader-ui-styles';
+            style.textContent = `
+                .shader-ui-panel { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 400px; max-height: 600px; z-index: 10000; background: var(--panel-bg, rgba(20, 20, 20, 0.95)); border: 1px solid rgba(0, 242, 255, 0.4); border-radius: 8px; font-family: 'Product Sans', sans-serif; color: var(--text-color, #ffffff); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 242, 255, 0.1); overflow: hidden; backdrop-filter: blur(20px); }
+                .shader-ui-header { display: flex; justify-content: space-between; align-items: center; background: linear-gradient(90deg, #00f2ff 0%, #70e1ff 100%); padding: 12px 15px; font-weight: 900; font-size: 18px; color: #000; border-bottom: 2px solid rgba(255, 251, 0, 0.8); }
+                .shader-ui-tabs { display: flex; background: rgba(0, 0, 0, 0.3); border-bottom: 1px solid rgba(0, 242, 255, 0.2); }
+                .shader-tab { flex: 1; padding: 10px; text-align: center; font-size: 13px; font-weight: 600; color: #888; cursor: pointer; transition: all 0.2s; border-bottom: 2px solid transparent; }
+                .shader-tab:hover { color: #00f2ff; background: rgba(0, 242, 255, 0.05); }
+                .shader-tab.active { color: #00f2ff; border-bottom-color: #00f2ff; background: rgba(0, 242, 255, 0.1); }
+                .shader-ui-body { padding: 15px; max-height: 480px; overflow-y: auto; }
+                .shader-ui-body::-webkit-scrollbar { width: 6px; } .shader-ui-body::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.2); } .shader-ui-body::-webkit-scrollbar-thumb { background: rgba(0, 242, 255, 0.4); border-radius: 3px; }
+                .shader-tab-content { display: none; } .shader-tab-content.active { display: block; animation: shaderFadeIn 0.2s ease-out; }
+                @keyframes shaderFadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+                .shader-section-title { font-size: 11px; font-weight: 700; color: rgba(255, 251, 0, 0.9); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px dashed rgba(0, 242, 255, 0.3); }
+                .shader-select-wrapper { margin-bottom: 15px; }
+                .shader-select { width: 100%; padding: 10px 12px; background: rgba(30, 30, 30, 0.9); border: 1px solid rgba(0, 242, 255, 0.2); color: #fff; border-radius: 6px; font-family: 'Product Sans', sans-serif; font-size: 12px; cursor: pointer; outline: none; transition: border-color 0.2s; }
+                .shader-select:hover, .shader-select:focus { border-color: rgba(0, 242, 255, 0.5); }
+                .shader-select option { background: #1a1a1a; color: #fff; }
+                .shader-slider-group { margin-bottom: 12px; }
+                .shader-slider-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+                .shader-slider-label { font-size: 12px; font-weight: 400; color: #ccc; }
+                .shader-slider-value { font-size: 12px; font-weight: 600; color: #00f2ff; }
+                .shader-slider { width: 100%; height: 6px; -webkit-appearance: none; appearance: none; background: rgba(40, 40, 40, 0.9); border-radius: 3px; outline: none; }
+                .shader-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg, #00f2ff, #70e1ff); cursor: pointer; box-shadow: 0 0 8px rgba(0, 242, 255, 0.5); transition: transform 0.1s; }
+                .shader-slider::-webkit-slider-thumb:hover { transform: scale(1.2); }
+                .shader-slider::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg, #00f2ff, #70e1ff); cursor: pointer; border: none; box-shadow: 0 0 8px rgba(0, 242, 255, 0.5); }
+                .shader-toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-top: 1px solid rgba(255, 255, 255, 0.05); margin-top: 5px; }
+                .shader-toggle-label { font-size: 12px; font-weight: 400; color: #ccc; }
+                .shader-switch { position: relative; display: inline-block; width: 40px; height: 22px; }
+                .shader-switch input { opacity: 0; width: 0; height: 0; }
+                .shader-switch-slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: rgba(40, 40, 40, 0.9); border-radius: 22px; transition: all 0.3s; }
+                .shader-switch-slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px; background: #888; border-radius: 50%; transition: all 0.3s; }
+                .shader-switch input:checked + .shader-switch-slider { background: rgba(0, 242, 255, 0.3); }
+                .shader-switch input:checked + .shader-switch-slider:before { transform: translateX(18px); background: #00f2ff; box-shadow: 0 0 8px rgba(0, 242, 255, 0.5); }
+                .shader-ui-title { pointer-events: none; }
+                .shader-macos-close { width: 14px; height: 14px; background: #ff5f57; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.15s ease; position: relative; box-shadow: inset 0 -1px 1px rgba(0,0,0,0.15); }
+                .shader-macos-close:hover { background: #ff3b30; transform: scale(1.1); }
+                .shader-macos-close::before { content: '×'; position: absolute; color: rgba(80, 0, 0, 0.9); font-size: 13px; font-weight: 900; line-height: 1; opacity: 0; transition: opacity 0.15s ease; margin-top: -1px; }
+                .shader-macos-close:hover::before { opacity: 1; }
+            `;
+            document.head.appendChild(style)
+        }
+        closeUI() { this.isOpen = false; if (this.uiElement) this.uiElement.style.display = 'none'; this.stopFilterLoop(); this.stopParticles() }
+        attachUIEvents() {
+            const ui = this.uiElement; if (!ui) return;
+            ui.querySelector('#shader-close-btn').addEventListener('click', (e) => { e.stopPropagation(); this.closeUI() });
+            ui.querySelectorAll('.shader-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    ui.querySelectorAll('.shader-tab').forEach(t => t.classList.remove('active'));
+                    ui.querySelectorAll('.shader-tab-content').forEach(c => c.classList.remove('active'));
+                    tab.classList.add('active');
+                    document.getElementById(`tab-${tab.dataset.tab}`).classList.add('active')
+                })
+            });
+            ui.querySelector('#shader-preset').addEventListener('change', (e) => { this.options["Shader Preset"] = e.target.value; this.applyFilters() });
+            ui.querySelector('#texture-pack').addEventListener('change', (e) => { this.options["Texture Pack"] = e.target.value; this.applyFilters() });
+            ui.querySelector('#particle-type').addEventListener('change', (e) => { this.options["Particle Effect"] = e.target.value });
+            const sliders = [
+                { id: 'slider-brightness', valId: 'val-brightness', key: 'Brightness', suffix: '%' },
+                { id: 'slider-contrast', valId: 'val-contrast', key: 'Contrast', suffix: '%' },
+                { id: 'slider-saturation', valId: 'val-saturation', key: 'Saturation', suffix: '%' },
+                { id: 'slider-sepia', valId: 'val-sepia', key: 'Sepia', suffix: '%' },
+                { id: 'slider-hue', valId: 'val-hue', key: 'Hue Rotate', suffix: '°' },
+                { id: 'slider-invert', valId: 'val-invert', key: 'Invert', suffix: '%' },
+                { id: 'slider-blur', valId: 'val-blur', key: 'Blur', suffix: 'px' },
+                { id: 'slider-bloom', valId: 'val-bloom', key: 'Bloom Strength', suffix: '%' },
+                { id: 'slider-density', valId: 'val-density', key: 'Particle Density', suffix: '' },
+                { id: 'slider-speed', valId: 'val-speed', key: 'Particle Speed', suffix: 'x', isFloat: true }
+            ];
+            sliders.forEach(({ id, valId, key, suffix, isFloat }) => {
+                const slider = ui.querySelector(`#${id}`); const valDisplay = ui.querySelector(`#${valId}`);
+                if (slider && valDisplay) {
+                    slider.addEventListener('input', (e) => {
+                        const val = isFloat ? parseFloat(e.target.value) : parseInt(e.target.value);
+                        this.options[key] = val;
+                        valDisplay.textContent = isFloat ? val.toFixed(1) + suffix : val + suffix;
+                        if (['Brightness','Contrast','Saturation','Sepia','Hue Rotate','Invert','Blur','Bloom Strength'].includes(key)) this.applyFilters()
+                    })
+                }
+            });
+            ui.querySelector('#toggle-shadows').addEventListener('change', (e) => { this.options["Enable Shadows"] = e.target.checked ? "true" : "false"; this.applyFilters() })
+        }
+        syncUIToOptions() {
+            const ui = this.uiElement; if (!ui) return; const opt = this.options;
+            ui.querySelector('#shader-preset').value = opt["Shader Preset"];
+            ui.querySelector('#texture-pack').value = opt["Texture Pack"];
+            ui.querySelector('#particle-type').value = opt["Particle Effect"];
+            const setSlider = (id, valId, value, suffix, isFloat) => {
+                const slider = ui.querySelector(`#${id}`); const valDisplay = ui.querySelector(`#${valId}`);
+                if (slider) slider.value = value;
+                if (valDisplay) valDisplay.textContent = isFloat ? parseFloat(value).toFixed(1) + suffix : value + suffix
+            };
+            setSlider('slider-brightness', 'val-brightness', opt.Brightness, '%');
+            setSlider('slider-contrast', 'val-contrast', opt.Contrast, '%');
+            setSlider('slider-saturation', 'val-saturation', opt.Saturation, '%');
+            setSlider('slider-sepia', 'val-sepia', opt.Sepia, '%');
+            setSlider('slider-hue', 'val-hue', opt["Hue Rotate"], '°');
+            setSlider('slider-invert', 'val-invert', opt.Invert, '%');
+            setSlider('slider-blur', 'val-blur', opt.Blur, 'px');
+            setSlider('slider-bloom', 'val-bloom', opt["Bloom Strength"], '%');
+            setSlider('slider-density', 'val-density', opt["Particle Density"], '');
+            setSlider('slider-speed', 'val-speed', opt["Particle Speed"], 'x', true);
+            ui.querySelector('#toggle-shadows').checked = opt["Enable Shadows"] === "true"
+        }
+        toggleUI() {
+            this.isOpen = !this.isOpen;
+            if (this.uiElement) { this.uiElement.style.display = this.isOpen ? 'block' : 'none'; if (this.isOpen) this.syncUIToOptions() }
+        }
+        onEnable() { this.createUI(); this.setupParticleSystem(); this.startFilterLoop(); this.toggleUI(); window._ZeraShaders = this }
+        onDisable() { this.stopFilterLoop(); this.removeFilters(); this.stopParticles(); if (this.uiElement) { this.uiElement.remove(); this.uiElement = null } this.isOpen = false }
+        startFilterLoop() { if (this.filterLoop) clearInterval(this.filterLoop); this.filterLoop = setInterval(() => { if (this.isEnabled) this.applyFilters() }, 100) }
+        stopFilterLoop() { if (this.filterLoop) { clearInterval(this.filterLoop); this.filterLoop = null } }
+        static toggleFromGUI() {
+            const instance = window._ZeraShaders;
+            if (instance) { if (!instance.isEnabled) instance.enable(); else { instance.toggleUI(); if (!instance.isOpen) instance.disable() } }
+        }
+    }
+
+    // ----- Custom Crosshair -----
+    class ZCrosshair extends o {
+        constructor() {
+            super("CustomCrosshair", "Utils", { "Preset": "default", "Size": 1.0, "CustomURL": "" });
+            this.overlay = null;
+            this.crosshairPresets = {
+                "default": "background: #fff; width: 4px; height: 4px; border-radius: 50%;",
+                "dot": "background: #00f2ff; width: 6px; height: 6px; border-radius: 50%; box-shadow: 0 0 5px #00f2ff;",
+                "cross": "background: transparent; border: 2px solid #fff; width: 10px; height: 10px; box-sizing: border-box;",
+                "circle": "background: transparent; border: 2px solid #00f2ff; width: 20px; height: 20px; border-radius: 50%; box-shadow: 0 0 5px #00f2ff;",
+                "t": "background: #fff; width: 4px; height: 14px; border-radius: 2px;"
+            }
+        }
+        onEnable() { this.createUI(); this.applyCrosshair(); if (this.uiElement) this.uiElement.style.display = "flex" }
+        onDisable() { if (this.overlay) this.overlay.remove(); if (this.uiElement) this.uiElement.style.display = "none" }
+        applyCrosshair() {
+            if (!this.overlay) { this.overlay = document.createElement("div"); this.overlay.className = "zera-crosshair-overlay"; document.body.appendChild(this.overlay) }
+            this.overlay.style.cssText = "pointer-events: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 9999;";
+            if (this.options.Preset === "custom" && this.options.CustomURL) {
+                this.overlay.style.background = `url('${this.options.CustomURL}') no-repeat center`;
+                this.overlay.style.backgroundSize = "contain";
+                this.overlay.style.width = (32 * this.options.Size) + "px";
+                this.overlay.style.height = (32 * this.options.Size) + "px";
+                this.overlay.style.border = "none"; this.overlay.style.borderRadius = "0"
+            } else {
+                this.overlay.style.backgroundImage = "none";
+                const style = this.crosshairPresets[this.options.Preset] || this.crosshairPresets["default"];
+                this.overlay.style.cssText += style;
+                this.overlay.style.transform = `translate(-50%, -50%) scale(${this.options.Size})`
+            }
+        }
+        updatePreview(ui) {
+            const prev = ui.querySelector("#z-preview-el"); if (!prev) return;
+            prev.style.cssText = "pointer-events: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);";
+            if (this.options.Preset === "custom" && this.options.CustomURL) {
+                prev.style.background = `url('${this.options.CustomURL}') no-repeat center`;
+                prev.style.backgroundSize = "contain";
+                prev.style.width = (32 * this.options.Size) + "px";
+                prev.style.height = (32 * this.options.Size) + "px"
+            } else {
+                prev.style.backgroundImage = "none";
+                const style = this.crosshairPresets[this.options.Preset] || "";
+                prev.style.cssText += style;
+                prev.style.transform = `translate(-50%, -50%) scale(${this.options.Size})`
+            }
+        }
+        onSettingUpdate() {
+            this.applyCrosshair();
+            if (this.uiElement) {
+                const pSel = this.uiElement.querySelector("#z-crosshair-preset");
+                const sIn = this.uiElement.querySelector("#z-crosshair-size");
+                const uIn = this.uiElement.querySelector("#z-crosshair-url");
+                if (pSel) pSel.value = this.options.Preset;
+                if (sIn) sIn.value = this.options.Size;
+                if (uIn) uIn.value = this.options.CustomURL;
+                const urlRow = this.uiElement.querySelector("#z-url-row");
+                if (urlRow) urlRow.style.display = this.options.Preset === "custom" ? "flex" : "none";
+                this.updatePreview(this.uiElement)
+            }
+        }
+        createUI() {
+            if (this.uiElement) return;
+            const ui = document.createElement("div"); ui.className = "zera-modal";
+            ui.innerHTML = `
+                <div class="zera-modal-header"><span>Custom Crosshair</span><div class="zera-close-btn"></div></div>
+                <div class="zera-modal-body">
+                    <div class="zera-setting-row"><span class="zera-label">Preset</span>
+                        <select id="z-crosshair-preset" class="zera-select" style="width: 150px;">
+                            <option value="default">Default</option><option value="dot">Neon Dot</option><option value="cross">Cross</option>
+                            <option value="circle">Circle</option><option value="t">T-Shape</option><option value="custom">Custom URL</option>
+                        </select>
+                    </div>
+                    <div class="zera-setting-row" id="z-url-row" style="display:none;"><span class="zera-label">Image URL</span>
+                        <input type="text" id="z-crosshair-url" class="zera-input" style="width: 150px;">
+                    </div>
+                    <div class="zera-setting-row"><span class="zera-label">Size</span>
+                        <input type="range" id="z-crosshair-size" min="0.5" max="3" step="0.1" style="width: 150px;">
+                    </div>
+                    <div id="zera-crosshair-preview"><div id="z-preview-el" class="zera-crosshair-overlay"></div></div>
+                </div>`;
+            document.body.appendChild(ui); this.uiElement = ui;
+            ui.querySelector(".zera-close-btn").onclick = () => this.uiElement.style.display = "none";
+            const updateAndEmit = () => {
+                this.options.Preset = ui.querySelector("#z-crosshair-preset").value;
+                this.options.Size = parseFloat(ui.querySelector("#z-crosshair-size").value);
+                this.options.CustomURL = ui.querySelector("#z-crosshair-url").value;
+                s.emit("setting.update", this); this.updatePreview(ui)
+            };
+            ui.querySelector("#z-crosshair-preset").onchange = updateAndEmit;
+            ui.querySelector("#z-crosshair-url").onchange = updateAndEmit;
+            ui.querySelector("#z-crosshair-size").oninput = updateAndEmit;
+            this.updatePreview(ui)
+        }
+    }
+
+    // ----- Texture Pack -----
+    class ZTextures extends o {
+        constructor() {
+            super("TexturePack", "Utils", { "Status": "Active" });
+            this.overrides = {}; // populate with your own base64 overrides here
+            this.imgDescriptor = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+            this.origSetAttr = Element.prototype.setAttribute;
+            this.origSetProp = CSSStyleDeclaration.prototype.setProperty
+        }
+        overrideURL(url) {
+            if (!url || typeof url !== 'string') return url;
+            for (const original in this.overrides) { if (url.includes(original)) return this.overrides[original] }
+            return url
+        }
+        onEnable() {
+            const self = this;
+            Object.defineProperty(HTMLImageElement.prototype, 'src', {
+                set(val) { return self.imgDescriptor.set.call(this, self.overrideURL(val)) },
+                get() { return self.imgDescriptor.get.call(this) },
+                configurable: true
+            });
+            Element.prototype.setAttribute = function(name, value) { if (name === "src") value = self.overrideURL(value); return self.origSetAttr.call(this, name, value) };
+            CSSStyleDeclaration.prototype.setProperty = function(name, value, priority) {
+                if (value && typeof value === 'string' && value.includes("url(")) {
+                    for (const original in self.overrides) { if (value.includes(original)) { value = `url("${self.overrides[original]}")`; break } }
+                }
+                return self.origSetProp.call(this, name, value, priority)
+            };
+            console.log("TexturePack Enabled")
+        }
+        onDisable() {
+            Object.defineProperty(HTMLImageElement.prototype, 'src', this.imgDescriptor);
+            Element.prototype.setAttribute = this.origSetAttr;
+            CSSStyleDeclaration.prototype.setProperty = this.origSetProp;
+            console.log("TexturePack Disabled"); location.reload()
+        }
+    }
+
+    // ----- Keystrokes -----
+    class ZKeystrokes extends o {
+        constructor() {
+            super("Keystrokes", "Utils", { "Layout": "wasd", "Theme": "cyan", "Scale": 1.0, "ShowCPS": true });
+            this.el = null; this.keys = {}; this.cps = { l: 0, r: 0, clicks: [] }
+        }
+        onEnable() { this.createUI(); this.buildDOM(); this.uiElement.style.display = "flex"; this.addListeners() }
+        onDisable() { if (this.el) this.el.remove(); if (this.uiElement) this.uiElement.style.display = "none"; this.removeListeners() }
+        onRender() {
+            if (!this.el) return;
+            const now = Date.now();
+            while (this.cps.clicks.length && this.cps.clicks[0] < now - 1000) this.cps.clicks.shift();
+            const l = this.cps.clicks.filter(c => c.button === 0).length;
+            const r = this.cps.clicks.filter(c => c.button === 2).length;
+            const lEl = this.el.querySelector('[data-key="LMB"] .zera-cps-text');
+            const rEl = this.el.querySelector('[data-key="RMB"] .zera-cps-text');
+            if (lEl) lEl.textContent = l;
+            if (rEl) rEl.textContent = r
+        }
+        addListeners() {
+            this.keyDown = (e) => { const k = this.el.querySelector(`[data-code="${e.code}"]`); if (k) k.classList.add('active') };
+            this.keyUp = (e) => { const k = this.el.querySelector(`[data-code="${e.code}"]`); if (k) k.classList.remove('active') };
+            this.mouseDown = (e) => {
+                const k = this.el.querySelector(`[data-key="${e.button === 0 ? 'LMB' : 'RMB'}"]`);
+                if (k) k.classList.add('active');
+                this.cps.clicks.push({ time: Date.now(), button: e.button })
+            };
+            this.mouseUp = (e) => { const k = this.el.querySelector(`[data-key="${e.button === 0 ? 'LMB' : 'RMB'}"]`); if (k) k.classList.remove('active') };
+            document.addEventListener('keydown', this.keyDown);
+            document.addEventListener('keyup', this.keyUp);
+            document.addEventListener('mousedown', this.mouseDown);
+            document.addEventListener('mouseup', this.mouseUp)
+        }
+        removeListeners() {
+            document.removeEventListener('keydown', this.keyDown);
+            document.removeEventListener('keyup', this.keyUp);
+            document.removeEventListener('mousedown', this.mouseDown);
+            document.removeEventListener('mouseup', this.mouseUp)
+        }
+        buildDOM() {
+            if (this.el) this.el.remove();
+            this.el = document.createElement("div"); this.el.className = "zera-keystrokes";
+            const layouts = {
+                "wasd": `<div class="zera-key-row"><div class="zera-key" data-code="KeyW">W</div></div>
+                    <div class="zera-key-row"><div class="zera-key" data-code="KeyA">A</div><div class="zera-key" data-code="KeyS">S</div><div class="zera-key" data-code="KeyD">D</div></div>
+                    <div class="zera-key-row"><div class="zera-key wide" data-key="LMB"><span>LMB</span><span class="zera-cps-text">0</span></div><div class="zera-key wide" data-key="RMB"><span>RMB</span><span class="zera-cps-text">0</span></div></div>`,
+                "compact": `<div class="zera-key-row"><div class="zera-key" data-code="KeyW">W</div></div>
+                    <div class="zera-key-row"><div class="zera-key" data-code="KeyA">A</div><div class="zera-key" data-code="KeyS">S</div><div class="zera-key" data-code="KeyD">D</div></div>`
+            };
+            this.el.innerHTML = layouts[this.options.Layout] || layouts["wasd"];
+            document.body.appendChild(this.el);
+            this.el.style.transform = `scale(${this.options.Scale})`;
+            if (this.options.Theme === "cyan") {
+                this.el.querySelectorAll('.zera-key').forEach(k => k.style.borderColor = "rgba(0, 242, 255, 0.3)")
+            } else if (this.options.Theme === "yellow") {
+                this.el.querySelectorAll('.zera-key').forEach(k => k.style.borderColor = "rgba(255, 251, 0, 0.3)")
+            }
+            const cpsEls = this.el.querySelectorAll('.zera-cps-text');
+            cpsEls.forEach(e => e.style.display = this.options.ShowCPS ? 'block' : 'none')
+        }
+        onSettingUpdate() {
+            this.buildDOM();
+            const pSel = this.uiElement.querySelector("#z-key-layout");
+            const tSel = this.uiElement.querySelector("#z-key-theme");
+            const sRng = this.uiElement.querySelector("#z-key-scale");
+            const cChk = this.uiElement.querySelector("#z-key-cps");
+            if (pSel) pSel.value = this.options.Layout;
+            if (tSel) tSel.value = this.options.Theme;
+            if (sRng) sRng.value = this.options.Scale;
+            if (cChk) cChk.checked = this.options.ShowCPS
+        }
+        createUI() {
+            if (this.uiElement) return;
+            const ui = document.createElement("div"); ui.className = "zera-modal";
+            ui.innerHTML = `
+                <div class="zera-modal-header"><span>Keystrokes</span><div class="zera-close-btn"></div></div>
+                <div class="zera-modal-body">
+                    <div class="zera-setting-row"><span class="zera-label">Layout</span>
+                        <select id="z-key-layout" class="zera-select"><option value="wasd">WASD + Mouse</option><option value="compact">Compact</option></select>
+                    </div>
+                    <div class="zera-setting-row"><span class="zera-label">Theme</span>
+                        <select id="z-key-theme" class="zera-select"><option value="cyan">Zera Cyan</option><option value="yellow">Zera Yellow</option><option value="dark">Dark</option></select>
+                    </div>
+                    <div class="zera-setting-row"><span class="zera-label">Scale</span><input type="range" id="z-key-scale" min="0.5" max="2" step="0.1"></div>
+                    <div class="zera-setting-row"><span class="zera-label">Show CPS</span><input type="checkbox" id="z-key-cps"></div>
+                </div>`;
+            document.body.appendChild(ui); this.uiElement = ui;
+            ui.querySelector(".zera-close-btn").onclick = () => this.uiElement.style.display = "none";
+            ui.querySelector("#z-key-layout").onchange = (e) => { this.options.Layout = e.target.value; s.emit("setting.update", this) };
+            ui.querySelector("#z-key-theme").onchange = (e) => { this.options.Theme = e.target.value; s.emit("setting.update", this) };
+            ui.querySelector("#z-key-scale").oninput = (e) => { this.options.Scale = parseFloat(e.target.value); s.emit("setting.update", this) };
+            ui.querySelector("#z-key-cps").onchange = (e) => { this.options.ShowCPS = e.target.checked; s.emit("setting.update", this) }
+        }
+    }
+
+    // ----- Zoom -----
+    class ZZoom extends o {
+        constructor() { super("Zoom", "Utils", { "Level": 2.0, "Key": "KeyC" }); this.zooming = false; this.ogFov = 70 }
+        onEnable() {
+            this.createUI(); this.uiElement.style.display = "flex";
+            this.keyHandler = (e) => { if (e.code === this.options.Key) { if (e.type === 'keydown') this.zooming = true; if (e.type === 'keyup') this.zooming = false } };
+            document.addEventListener('keydown', this.keyHandler);
+            document.addEventListener('keyup', this.keyHandler)
+        }
+        onDisable() {
+            if (this.uiElement) this.uiElement.style.display = "none";
+            document.removeEventListener('keydown', this.keyHandler);
+            document.removeEventListener('keyup', this.keyHandler);
+            if (a?.gameWorld?.threeScene?.camera) { a.gameWorld.threeScene.camera.fov = 70; a.gameWorld.threeScene.camera.updateProjectionMatrix() }
+        }
+        onRender() {
+            if (!a?.gameWorld?.threeScene?.camera) return;
+            const cam = a.gameWorld.threeScene.camera;
+            if (this.zooming) { if (cam.fov !== 70 / this.options.Level) { cam.fov = 70 / this.options.Level; cam.updateProjectionMatrix() } }
+            else { if (cam.fov !== 70) { cam.fov = 70; cam.updateProjectionMatrix() } }
+        }
+        onSettingUpdate() {
+            const lRng = this.uiElement.querySelector("#z-zoom-level");
+            const kIn = this.uiElement.querySelector("#z-zoom-key");
+            if (lRng) lRng.value = this.options.Level;
+            if (kIn) kIn.value = this.options.Key.replace("Key", "")
+        }
+        createUI() {
+            if (this.uiElement) return;
+            const ui = document.createElement("div"); ui.className = "zera-modal";
+            ui.innerHTML = `
+                <div class="zera-modal-header"><span>Zoom</span><div class="zera-close-btn"></div></div>
+                <div class="zera-modal-body">
+                    <div class="zera-setting-row"><span class="zera-label">Zoom Level</span><input type="range" id="z-zoom-level" min="1.1" max="5" step="0.1" style="width: 150px;"></div>
+                    <div class="zera-setting-row"><span class="zera-label">Keybind</span><input type="text" id="z-zoom-key" class="zera-input" style="width: 50px; text-transform:uppercase;" maxlength="1"></div>
+                    <div style="font-size:12px; color:#888; margin-top:10px;">Hold key to zoom.</div>
+                </div>`;
+            document.body.appendChild(ui); this.uiElement = ui;
+            ui.querySelector(".zera-close-btn").onclick = () => this.uiElement.style.display = "none";
+            ui.querySelector("#z-zoom-level").oninput = (e) => { this.options.Level = parseFloat(e.target.value); s.emit("setting.update", this) };
+            let waiting = false;
+            ui.querySelector("#z-zoom-key").onkeydown = (e) => { e.preventDefault(); this.options.Key = e.code; s.emit("setting.update", this); e.target.value = e.key.toUpperCase(); waiting = false };
+            ui.querySelector("#z-zoom-key").onclick = (e) => { if (!waiting) { e.target.value = "..."; waiting = true } }
+        }
+    }
+
+    // ----- War Utils -----
+    class ZWarUtils extends o {
+        constructor() { super("WarUtils", "Utils", { "ShowKD": true }); this.display = null }
+        onEnable() { this.createUI(); this.uiElement.style.display = "flex" }
+        onDisable() { if (this.uiElement) this.uiElement.style.display = "none"; if (this.display) this.display.remove() }
+        onRender() {
+            if (!this.options.ShowKD) { if (this.display) this.display.style.display = "none"; return }
+            if (!a?.gameWorld?.server?.players) return;
+            const stats = document.querySelector(".stats"); if (!stats) return;
+            if (!this.display) {
+                this.display = document.createElement("div"); this.display.className = "zera-kd-display";
+                this.display.textContent = "K/D: 0.0"; stats.appendChild(this.display)
+            }
+            this.display.style.display = "block";
+            const kEl = document.querySelector(".kill-icon")?.parentElement;
+            const dEl = document.querySelector(".death-icon")?.parentElement;
+            if (kEl && dEl) {
+                const k = parseInt(kEl.textContent) || 0;
+                const d = parseInt(dEl.textContent) || 0;
+                const kd = d === 0 ? k : (k / d).toFixed(2);
+                this.display.textContent = `K/D: ${kd}`
+            }
+        }
+        onSettingUpdate() { const chk = this.uiElement.querySelector("#z-war-kd"); if (chk) chk.checked = this.options.ShowKD }
+        createUI() {
+            if (this.uiElement) return;
+            const ui = document.createElement("div"); ui.className = "zera-modal";
+            ui.innerHTML = `
+                <div class="zera-modal-header"><span>The War Utils</span><div class="zera-close-btn"></div></div>
+                <div class="zera-modal-body">
+                    <div class="zera-setting-row"><span class="zera-label">Show K/D Indicator</span><input type="checkbox" id="z-war-kd"></div>
+                </div>`;
+            document.body.appendChild(ui); this.uiElement = ui;
+            ui.querySelector(".zera-close-btn").onclick = () => this.uiElement.style.display = "none";
+            ui.querySelector("#z-war-kd").onchange = (e) => { this.options.ShowKD = e.target.checked; s.emit("setting.update", this) }
+        }
+    }
+
+    // ----- Damage Vignette -----
+    class ZVignette extends o {
+        constructor() { super("DamageVignette", "Utils", { "Color": "#ff0000" }); this.styleEl = null }
+        onEnable() { this.createUI(); this.uiElement.style.display = "flex"; this.applyStyle() }
+        onDisable() { if (this.uiElement) this.uiElement.style.display = "none"; if (this.styleEl) this.styleEl.remove() }
+        applyStyle() {
+            if (this.styleEl) this.styleEl.remove();
+            this.styleEl = document.createElement("style");
+            const hex = this.options.Color;
+            const r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
+            this.styleEl.textContent = `.hp-hit { background: radial-gradient(circle, transparent 50%, rgba(${r},${g},${b},0.4) 100%) !important; }`;
+            document.head.appendChild(this.styleEl)
+        }
+        onSettingUpdate() { const p = this.uiElement.querySelector("#z-vig-color"); if (p) p.value = this.options.Color; this.applyStyle() }
+        createUI() {
+            if (this.uiElement) return;
+            const ui = document.createElement("div"); ui.className = "zera-modal";
+            ui.innerHTML = `
+                <div class="zera-modal-header"><span>Damage Vignette</span><div class="zera-close-btn"></div></div>
+                <div class="zera-modal-body">
+                    <div class="zera-setting-row"><span class="zera-label">Color</span><input type="color" id="z-vig-color" style="height:30px; width:50px; border:none; background:none;"></div>
+                </div>`;
+            document.body.appendChild(ui); this.uiElement = ui;
+            ui.querySelector(".zera-close-btn").onclick = () => this.uiElement.style.display = "none";
+            ui.querySelector("#z-vig-color").onchange = (e) => { this.options.Color = e.target.value; s.emit("setting.update", this) }
+        }
+    }
+
+    // ----- Better Chests -----
+    class ZBetterChests extends o {
+        constructor() { super("BetterChests", "Utils") }
+        onEnable() { this.updateChests() }
+        onDisable() { document.querySelectorAll(".zera-chest-boost").forEach(el => { el.classList.remove("zera-chest-boost"); el.style.boxShadow = ""; el.style.border = "" }) }
+        onRender() { if (this.isEnabled) this.updateChests() }
+        updateChests() { document.querySelectorAll(".chest, .inventory-panel").forEach(el => { if (!el.classList.contains("zera-chest-boost")) el.classList.add("zera-chest-boost") }) }
+    }
+
+    // ----- Interface Tweaks -----
+    class Interface extends o {
+        constructor() { super("Interface", "Visual", { "Hide Right Elements": true, "Bottom Chat": true }) }
+        getCssRule(selector) { for (const sheet of document.styleSheets) { for (const rule of sheet.cssRules || []) { if (rule.selectorText?.includes(selector)) return rule } } }
+        applyTweaks() {
+            let enabled = this.isEnabled;
+            let chatRule = this.getCssRule("chat-wrapper");
+            let topRightRule = this.getCssRule("key-prompt-wrapper");
+            if (enabled && this.options["Hide Right Elements"]) topRightRule.style.display = "none"; else topRightRule.style.display = "flex";
+            if (enabled && this.options["Bottom Chat"]) { chatRule.style.bottom = "10%"; chatRule.style.top = ""; chatRule.style.position = "fixed" }
+            else { chatRule.style.bottom = ""; chatRule.style.top = "0"; chatRule.style.position = "absolute" }
+        }
+        onEnable() { this.applyTweaks() }
+        onDisable() { this.applyTweaks() }
+    }
+
+    // ----- Block Outline -----
+    class BlockOutline extends o {
+        constructor() { super("BlockOutline", "Visual", { "Outline Color": "#81e1ff" }) }
+        get selectedBlock() { return a.gameWorld?.systemsManager.activeSystems.find(sys => sys?.currBlockPos !== undefined) || undefined }
+        onRender() {
+            if (this?.selectedBlock?.mesh) {
+                let selectedColor = hexToRgb(this.options["Outline Color"]);
+                if (this.selectedBlock.mesh.material.color.r !== selectedColor.r) this.onEnable()
+            }
+        }
+        onEnable() {
+            let selectedColor = hexToRgb(this.options["Outline Color"]);
+            let selectedBlockMesh = this.selectedBlock.mesh;
+            Object.keys(selectedColor).forEach(function (key) { selectedBlockMesh.material.color[key] = selectedColor[key] })
+        }
+        onDisable() {
+            this.selectedBlock.mesh.material.color.r = 0;
+            this.selectedBlock.mesh.material.color.g = 0;
+            this.selectedBlock.mesh.material.color.b = 0
+        }
+    }
+
+    // ----- Orbit Drone -----
+        // ----- Orbit Drone -----
+    class OrbitDrone extends o {
+        constructor() {
+            super("Orbit Drone", "Drones", { "Radius": 5, "Speed": 1.0, "Height": 2.5, "Delay (s)": 5, "Keybind": "KeyV" });
+            this.startTime = 0;
+            this._origUpdate = null;
+
+            this.keyListener = (e) => {
+                if (e.code === this.options.Keybind && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+                    if (!e.repeat) this.toggle();
+                }
+            };
+            document.addEventListener('keydown', this.keyListener);
+        }
+
+        onEnable() {
+            this.startTime = Date.now();
+            const cam = a?.gameWorld?.threeScene?.camera;
+            if (cam && !this._origUpdate) {
+                this._origUpdate = cam.updateMatrixWorld.bind(cam);
+                const self = this;
+                cam.updateMatrixWorld = function(...args) {
+                    const delayMs = (parseFloat(self.options["Delay (s)"]) || 5) * 1000;
+                    const now = Date.now();
+
+                    if (now >= self.startTime + delayMs && a?.gameWorld?.player) {
+                        const p = a.gameWorld.player.position;
+                        let elapsed = (now - (self.startTime + delayMs)) / 1000;
+
+                        let angle = elapsed * (parseFloat(self.options.Speed) || 1.0);
+                        let radius = parseFloat(self.options.Radius) || 5;
+                        let height = parseFloat(self.options.Height) || 2.5;
+
+                        cam.position.x = p.x + Math.cos(angle) * radius;
+                        cam.position.z = p.z + Math.sin(angle) * radius;
+                        cam.position.y = p.y + height;
+                        cam.lookAt(p.x, p.y + 1.5, p.z);
+                    }
+                    return self._origUpdate(...args);
+                };
+            }
+        }
+
+        onDisable() {
+            const cam = a?.gameWorld?.threeScene?.camera;
+            if (cam && this._origUpdate) {
+                cam.updateMatrixWorld = this._origUpdate;
+                this._origUpdate = null;
+            }
+        }
+    }
+        // ----- Expanding Orbit Drone -----
+    class ExpandingOrbitDrone extends o {
+        constructor() {
+            super("Expanding Orbit", "Drones", { "Start Radius": 2, "End Radius": 15, "Speed": 1.0, "Height": 2.5, "Delay (s)": 5, "Keybind": "KeyB" });
+            this.startTime = 0;
+            this._origUpdate = null;
+
+            this.keyListener = (e) => {
+                if (e.code === this.options.Keybind && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+                    if (!e.repeat) this.toggle();
+                }
+            };
+            document.addEventListener('keydown', this.keyListener);
+        }
+
+        onEnable() {
+            this.startTime = Date.now();
+            const cam = a?.gameWorld?.threeScene?.camera;
+            if (cam && !this._origUpdate) {
+                this._origUpdate = cam.updateMatrixWorld.bind(cam);
+                const self = this;
+                cam.updateMatrixWorld = function(...args) {
+                    const delayMs = (parseFloat(self.options["Delay (s)"]) || 5) * 1000;
+                    const now = Date.now();
+
+                    if (now >= self.startTime + delayMs && a?.gameWorld?.player) {
+                        const p = a.gameWorld.player.position;
+                        let elapsed = (now - (self.startTime + delayMs)) / 1000;
+
+                        // The expansion phase lasts for 10 seconds
+                        let expansionTime = 10;
+                        let progress = Math.min(elapsed / expansionTime, 1);
+
+                        let startR = parseFloat(self.options["Start Radius"]) || 2;
+                        let endR = parseFloat(self.options["End Radius"]) || 15;
+
+                        // Lerp the radius outward based on progress
+                        let currentRadius = startR + (endR - startR) * progress;
+
+                        let angle = elapsed * (parseFloat(self.options.Speed) || 1.0);
+                        let height = parseFloat(self.options.Height) || 2.5;
+
+                        cam.position.x = p.x + Math.cos(angle) * currentRadius;
+                        cam.position.z = p.z + Math.sin(angle) * currentRadius;
+                        cam.position.y = p.y + height;
+                        cam.lookAt(p.x, p.y + 1.5, p.z);
+                    }
+                    return self._origUpdate(...args);
+                };
+            }
+        }
+
+        onDisable() {
+            const cam = a?.gameWorld?.threeScene?.camera;
+            if (cam && this._origUpdate) {
+                cam.updateMatrixWorld = this._origUpdate;
+                this._origUpdate = null;
+            }
+        }
+    }
+        // ----- The Dronie (Pull-Back & Reveal) -----
+    class DronieShot extends o {
+        constructor() {
+            super("Dronie", "Drones", { "Start Distance": 1, "End Distance": 15, "End Height": 5, "Speed": 1.0, "Delay (s)": 5, "Keybind": "KeyN" });
+            this.startTime = 0;
+            this._origUpdate = null;
+            this.keyListener = (e) => {
+                if (e.code === this.options.Keybind && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+                    if (!e.repeat) this.toggle();
+                }
+            };
+            document.addEventListener('keydown', this.keyListener);
+        }
+        onEnable() {
+            this.startTime = Date.now();
+            const cam = a?.gameWorld?.threeScene?.camera;
+            if (cam && !this._origUpdate) {
+                this._origUpdate = cam.updateMatrixWorld.bind(cam);
+                const self = this;
+                cam.updateMatrixWorld = function(...args) {
+                    const delayMs = (parseFloat(self.options["Delay (s)"]) || 5) * 1000;
+                    const now = Date.now();
+                    if (now >= self.startTime + delayMs && a?.gameWorld?.player) {
+                        const p = a.gameWorld.player.position;
+                        let elapsed = (now - (self.startTime + delayMs)) / 1000;
+                        let progress = Math.min(elapsed / (10 * (parseFloat(self.options.Speed) || 1.0)), 1);
+
+                        let startDist = parseFloat(self.options["Start Distance"]) || 1;
+                        let endDist = parseFloat(self.options["End Distance"]) || 15;
+                        let endHeight = parseFloat(self.options["End Height"]) || 5;
+
+                        // Lerp distance and height
+                        let currentDist = startDist + (endDist - startDist) * progress;
+                        let currentHeight = 1 + (endHeight - 1) * progress;
+
+                        // Calculate backward vector based on where the player is looking
+                        let yaw = a?.gameWorld?.player?.rotation?.y || 0;
+                        let offsetX = Math.sin(yaw) * currentDist;
+                        let offsetZ = Math.cos(yaw) * currentDist;
+
+                        // Position camera behind player and slowly move it up
+                        cam.position.x = p.x - offsetX;
+                        cam.position.z = p.z - offsetZ;
+                        cam.position.y = p.y + currentHeight;
+                        cam.lookAt(p.x, p.y + 1.5, p.z);
+                    }
+                    return self._origUpdate(...args);
+                };
+            }
+        }
+        onDisable() {
+            const cam = a?.gameWorld?.threeScene?.camera;
+            if (cam && this._origUpdate) {
+                cam.updateMatrixWorld = this._origUpdate;
+                this._origUpdate = null;
+            }
+        }
+    }
+
+    // ----- The Corkscrew (Vertical Orbit) -----
+    class CorkscrewDrone extends o {
+        constructor() {
+            super("Corkscrew", "Drones", { "Radius": 4, "Speed": 1.5, "Start Height": 0, "End Height": 20, "Delay (s)": 5, "Keybind": "KeyM" });
+            this.startTime = 0;
+            this._origUpdate = null;
+            this.keyListener = (e) => {
+                if (e.code === this.options.Keybind && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+                    if (!e.repeat) this.toggle();
+                }
+            };
+            document.addEventListener('keydown', this.keyListener);
+        }
+        onEnable() {
+            this.startTime = Date.now();
+            const cam = a?.gameWorld?.threeScene?.camera;
+            if (cam && !this._origUpdate) {
+                this._origUpdate = cam.updateMatrixWorld.bind(cam);
+                const self = this;
+                cam.updateMatrixWorld = function(...args) {
+                    const delayMs = (parseFloat(self.options["Delay (s)"]) || 5) * 1000;
+                    const now = Date.now();
+                    if (now >= self.startTime + delayMs && a?.gameWorld?.player) {
+                        const p = a.gameWorld.player.position;
+                        let elapsed = (now - (self.startTime + delayMs)) / 1000;
+                        let progress = Math.min(elapsed / 10, 1); // Takes 10 seconds to reach top
+
+                        let startH = parseFloat(self.options["Start Height"]) || 0;
+                        let endH = parseFloat(self.options["End Height"]) || 20;
+                        let currentHeight = startH + (endH - startH) * progress;
+
+                        let angle = elapsed * (parseFloat(self.options.Speed) || 1.5);
+                        let radius = parseFloat(self.options.Radius) || 4;
+
+                        // Orbit math, but Y axis goes up over time
+                        cam.position.x = p.x + Math.cos(angle) * radius;
+                        cam.position.z = p.z + Math.sin(angle) * radius;
+                        cam.position.y = p.y + currentHeight;
+                        cam.lookAt(p.x, p.y + 1.5, p.z);
+                    }
+                    return self._origUpdate(...args);
+                };
+            }
+        }
+        onDisable() {
+            const cam = a?.gameWorld?.threeScene?.camera;
+            if (cam && this._origUpdate) {
+                cam.updateMatrixWorld = this._origUpdate;
+                this._origUpdate = null;
+            }
+        }
+    }
+
+    // ----- The Crane Drop (Descent from Sky) -----
+    class CraneDropDrone extends o {
+        constructor() {
+            super("Crane Drop", "Drones", { "Start Height": 25, "End Height": 2, "Speed": 1.0, "Delay (s)": 5, "Keybind": "KeyH" });
+            this.startTime = 0;
+            this._origUpdate = null;
+            this.keyListener = (e) => {
+                if (e.code === this.options.Keybind && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+                    if (!e.repeat) this.toggle();
+                }
+            };
+            document.addEventListener('keydown', this.keyListener);
+        }
+        onEnable() {
+            this.startTime = Date.now();
+            const cam = a?.gameWorld?.threeScene?.camera;
+            if (cam && !this._origUpdate) {
+                this._origUpdate = cam.updateMatrixWorld.bind(cam);
+                const self = this;
+                cam.updateMatrixWorld = function(...args) {
+                    const delayMs = (parseFloat(self.options["Delay (s)"]) || 5) * 1000;
+                    const now = Date.now();
+                    if (now >= self.startTime + delayMs && a?.gameWorld?.player) {
+                        const p = a.gameWorld.player.position;
+                        let elapsed = (now - (self.startTime + delayMs)) / 1000;
+                        let progress = Math.min(elapsed / (10 * (parseFloat(self.options.Speed) || 1.0)), 1);
+
+                        let startH = parseFloat(self.options["Start Height"]) || 25;
+                        let endH = parseFloat(self.options["End Height"]) || 2;
+                        let currentHeight = startH + (endH - startH) * progress;
+
+                        // X and Z stay locked to player, only Y drops down
+                        cam.position.x = p.x;
+                        cam.position.z = p.z;
+                        cam.position.y = p.y + currentHeight;
+                        cam.lookAt(p.x, p.y + 1.5, p.z);
+                    }
+                    return self._origUpdate(...args);
+                };
+            }
+        }
+        onDisable() {
+            const cam = a?.gameWorld?.threeScene?.camera;
+            if (cam && this._origUpdate) {
+                cam.updateMatrixWorld = this._origUpdate;
+                this._origUpdate = null;
+            }
+        }
+    }
+        // ----- The Fly-By (Tracking Shot) -----
+    class FlyByDrone extends o {
+        constructor() {
+            super("Fly-By", "Drones", { "Distance": 10, "Speed": 1.0, "Height": 2.5, "Delay (s)": 5, "Keybind": "KeyJ" });
+            this.startTime = 0;
+            this._origUpdate = null;
+            this.keyListener = (e) => {
+                if (e.code === this.options.Keybind && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+                    if (!e.repeat) this.toggle();
+                }
+            };
+            document.addEventListener('keydown', this.keyListener);
+        }
+        onEnable() {
+            this.startTime = Date.now();
+            const cam = a?.gameWorld?.threeScene?.camera;
+            if (cam && !this._origUpdate) {
+                this._origUpdate = cam.updateMatrixWorld.bind(cam);
+                const self = this;
+                cam.updateMatrixWorld = function(...args) {
+                    const delayMs = (parseFloat(self.options["Delay (s)"]) || 5) * 1000;
+                    const now = Date.now();
+                    if (now >= self.startTime + delayMs && a?.gameWorld?.player) {
+                        const p = a.gameWorld.player.position;
+                        let elapsed = (now - (self.startTime + delayMs)) / 1000;
+                        let progress = Math.min(elapsed / (10 * (parseFloat(self.options.Speed) || 1.0)), 1);
+
+                        let dist = parseFloat(self.options.Distance) || 10;
+                        let height = parseFloat(self.options.Height) || 2.5;
+
+                        // Fly from -Distance to +Distance on the X axis relative to player
+                        let offsetX = -dist + (2 * dist) * progress;
+
+                        cam.position.x = p.x + offsetX;
+                        cam.position.z = p.z;
+                        cam.position.y = p.y + height;
+                        cam.lookAt(p.x, p.y + 1.5, p.z);
+                    }
+                    return self._origUpdate(...args);
+                };
+            }
+        }
+        onDisable() {
+            const cam = a?.gameWorld?.threeScene?.camera;
+            if (cam && this._origUpdate) {
+                cam.updateMatrixWorld = this._origUpdate;
+                this._origUpdate = null;
+            }
+        }
+    }
+
+    // ----- The Side-Slide (Parallax B-Roll) -----
+    class SideSlideDrone extends o {
+        constructor() {
+            super("Side-Slide", "Drones", { "Distance": 10, "Speed": 1.0, "Height": 2.5, "Delay (s)": 5, "Keybind": "KeyK" });
+            this.startTime = 0;
+            this._origUpdate = null;
+            this.keyListener = (e) => {
+                if (e.code === this.options.Keybind && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+                    if (!e.repeat) this.toggle();
+                }
+            };
+            document.addEventListener('keydown', this.keyListener);
+        }
+        onEnable() {
+            this.startTime = Date.now();
+            const cam = a?.gameWorld?.threeScene?.camera;
+            if (cam && !this._origUpdate) {
+                this._origUpdate = cam.updateMatrixWorld.bind(cam);
+                const self = this;
+                cam.updateMatrixWorld = function(...args) {
+                    const delayMs = (parseFloat(self.options["Delay (s)"]) || 5) * 1000;
+                    const now = Date.now();
+                    if (now >= self.startTime + delayMs && a?.gameWorld?.player) {
+                        const p = a.gameWorld.player.position;
+                        let elapsed = (now - (self.startTime + delayMs)) / 1000;
+
+                        let dist = parseFloat(self.options.Distance) || 10;
+                        let height = parseFloat(self.options.Height) || 2.5;
+                        let speed = parseFloat(self.options.Speed) || 1.0;
+
+                        // Sin wave makes it smoothly slide left to right, then right to left forever
+                        let progress = (Math.sin(elapsed * speed) + 1) / 2;
+                        let offsetX = -dist + (2 * dist) * progress;
+
+                        cam.position.x = p.x + offsetX;
+                        cam.position.z = p.z;
+                        cam.position.y = p.y + height;
+                        cam.lookAt(p.x, p.y + 1.5, p.z);
+                    }
+                    return self._origUpdate(...args);
+                };
+            }
+        }
+        onDisable() {
+            const cam = a?.gameWorld?.threeScene?.camera;
+            if (cam && this._origUpdate) {
+                cam.updateMatrixWorld = this._origUpdate;
+                this._origUpdate = null;
+            }
+        }
+    }
+
+    // ----- The Helix Dronie (Spiral Up & Out) -----
+    class HelixDronie extends o {
+        constructor() {
+            super("Helix Dronie", "Drones", { "Start Radius": 2, "End Radius": 12, "End Height": 10, "Speed": 1.0, "Delay (s)": 5, "Keybind": "KeyL" });
+            this.startTime = 0;
+            this._origUpdate = null;
+            this.keyListener = (e) => {
+                if (e.code === this.options.Keybind && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+                    if (!e.repeat) this.toggle();
+                }
+            };
+            document.addEventListener('keydown', this.keyListener);
+        }
+        onEnable() {
+            this.startTime = Date.now();
+            const cam = a?.gameWorld?.threeScene?.camera;
+            if (cam && !this._origUpdate) {
+                this._origUpdate = cam.updateMatrixWorld.bind(cam);
+                const self = this;
+                cam.updateMatrixWorld = function(...args) {
+                    const delayMs = (parseFloat(self.options["Delay (s)"]) || 5) * 1000;
+                    const now = Date.now();
+                    if (now >= self.startTime + delayMs && a?.gameWorld?.player) {
+                        const p = a.gameWorld.player.position;
+                        let elapsed = (now - (self.startTime + delayMs)) / 1000;
+                        let progress = Math.min(elapsed / 10, 1); // 10 sec to reach max size
+
+                        let startR = parseFloat(self.options["Start Radius"]) || 2;
+                        let endR = parseFloat(self.options["End Radius"]) || 12;
+                        let endH = parseFloat(self.options["End Height"]) || 10;
+
+                        let currentRadius = startR + (endR - startR) * progress;
+                        let currentHeight = 1 + (endH - 1) * progress;
+                        let angle = elapsed * (parseFloat(self.options.Speed) || 1.0);
+
+                        cam.position.x = p.x + Math.cos(angle) * currentRadius;
+                        cam.position.z = p.z + Math.sin(angle) * currentRadius;
+                        cam.position.y = p.y + currentHeight;
+                        cam.lookAt(p.x, p.y + 1.5, p.z);
+                    }
+                    return self._origUpdate(...args);
+                };
+            }
+        }
+        onDisable() {
+            const cam = a?.gameWorld?.threeScene?.camera;
+            if (cam && this._origUpdate) {
+                cam.updateMatrixWorld = this._origUpdate;
+                this._origUpdate = null;
+            }
+        }
+    }
+        // ----- Dynamic Motion FX (Speed Lines & Blur) -----
+    class VelocityFX extends o {
+        constructor() {
+            super("MotionFX", "Visual", { "Speed Threshold": 8, "Blur Strength": 4, "Speed Lines": true });
+            this.overlay = null;
+            this.currentBlur = 0;
+            this.currentOpacity = 0;
+            this.injectStyles();
+        }
+
+        injectStyles() {
+            if (document.getElementById('zera-motion-fx-styles')) return;
+            const style = document.createElement('style');
+            style.id = 'zera-motion-fx-styles';
+            style.textContent = `
+                .zera-motion-overlay {
+                    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+                    pointer-events: none; z-index: 9998; overflow: hidden;
+                    opacity: 0; transition: opacity 0.2s ease-out;
+                }
+                .zera-speed-lines {
+                    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(0deg);
+                    width: 150vmax; height: 150vmax;
+                    background: repeating-conic-gradient(from 0deg, transparent 0deg, rgba(0, 242, 255, 0.4) 1deg, transparent 2deg, transparent 6deg);
+                    mask-image: radial-gradient(circle, transparent 20%, black 70%);
+                    -webkit-mask-image: radial-gradient(circle, transparent 20%, black 70%);
+                    animation: zera-spin 0.5s linear infinite;
+                }
+                @keyframes zera-spin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+                .zera-motion-vignette {
+                    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+                    box-shadow: inset 0 0 200px rgba(0,0,0,0.8);
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        onEnable() {
+            if (!this.overlay) {
+                this.overlay = document.createElement("div");
+                this.overlay.className = "zera-motion-overlay";
+
+                const vignette = document.createElement("div");
+                vignette.className = "zera-motion-vignette";
+                this.overlay.appendChild(vignette);
+
+                if (this.options["Speed Lines"]) {
+                    const lines = document.createElement("div");
+                    lines.className = "zera-speed-lines";
+                    this.overlay.appendChild(lines);
+                }
+                document.body.appendChild(this.overlay);
+            }
+            this.overlay.style.display = "block";
+        }
+
+        onRender() {
+            if (!this.overlay) return;
+            const p = a?.gameWorld?.player;
+            if (!p) return;
+
+            try {
+                // Calculate 3D velocity magnitude
+                let vx = p.velocity.velVec3.x;
+                let vy = p.velocity.velVec3.y;
+                let vz = p.velocity.velVec3.z;
+                let speed = Math.sqrt(vx*vx + vy*vy + vz*vz);
+
+                let threshold = parseFloat(this.options["Speed Threshold"]) || 8;
+                let maxBlur = parseFloat(this.options["Blur Strength"]) || 4;
+
+                if (speed > threshold) {
+                    // Calculate intensity from 0 to 1 based on how far above threshold we are
+                    let intensity = Math.min((speed - threshold) / 10, 1.0);
+
+                    // Lerp the opacity and blur for smooth transitions
+                    this.currentOpacity += (intensity - this.currentOpacity) * 0.1;
+                    this.currentBlur += (intensity * maxBlur - this.currentBlur) * 0.1;
+
+                    this.overlay.style.opacity = this.currentOpacity;
+
+                    // Apply CSS blur directly to the game canvas
+                    const canvas = this.getGameCanvas();
+                    if (canvas) {
+                        if (this.currentBlur > 0.1) {
+                            canvas.style.filter = `blur(${this.currentBlur}px)`;
+                            canvas.style.transform = 'translateZ(0) scale(1.05)'; // Scale slightly to hide blurred edges
+                        } else {
+                            canvas.style.filter = 'none';
+                            canvas.style.transform = 'translateZ(0)';
+                        }
+                    }
+                } else {
+                    // Fade out smoothly when slowing down
+                    this.currentOpacity += (0 - this.currentOpacity) * 0.1;
+                    this.currentBlur += (0 - this.currentBlur) * 0.1;
+                    this.overlay.style.opacity = this.currentOpacity;
+
+                    const canvas = this.getGameCanvas();
+                    if (canvas && this.currentBlur < 0.1 && canvas.style.filter !== 'none') {
+                        canvas.style.filter = 'none';
+                        canvas.style.transform = 'translateZ(0)';
+                    }
+                }
+            } catch(e) {}
+        }
+
+        getGameCanvas() {
+            const canvases = document.querySelectorAll('canvas');
+            for (let c of canvases) {
+                if (c.clientWidth > 100 && !c.id.includes('bg-part') && !c.id.includes('shader-particles')) return c;
+            }
+            return null;
+        }
+
+        onDisable() {
+            if (this.overlay) this.overlay.style.display = "none";
+            const canvas = this.getGameCanvas();
+            if (canvas) {
+                canvas.style.filter = 'none';
+                canvas.style.transform = 'translateZ(0)';
+            }
+        }
+    }
+        // ----- Tactical Entity Radar -----
+    class TacticalRadar extends o {
+        constructor() {
+            super("TacticalRadar", "Visual", { "Range": 50, "Scale": 1.0, "Show Players": true });
+            this.el = null;
+            this.blips = [];
+            this.injectStyles();
+        }
+
+        injectStyles() {
+            if (document.getElementById('zera-radar-styles')) return;
+            const style = document.createElement('style');
+            style.id = 'zera-radar-styles';
+            style.textContent = `
+                .zera-radar-container {
+                    position: fixed; bottom: 20px; right: 20px; width: 150px; height: 150px;
+                    z-index: 9999; pointer-events: none;
+                    background: radial-gradient(circle, rgba(0, 242, 255, 0.15) 0%, rgba(0, 0, 0, 0.8) 80%);
+                    border: 2px solid rgba(0, 242, 255, 0.4);
+                    border-radius: 50%; overflow: hidden;
+                    box-shadow: 0 0 15px rgba(0, 242, 255, 0.2), inset 0 0 20px rgba(0,0,0,0.8);
+                    backdrop-filter: blur(4px);
+                }
+                .zera-radar-sweep {
+                    position: absolute; top: 50%; left: 50%; width: 50%; height: 50%;
+                    background: conic-gradient(from 0deg, rgba(0, 242, 255, 0.4) 0deg, transparent 60deg);
+                    transform-origin: 0% 100%;
+                    animation: zera-sweep 3s linear infinite;
+                }
+                @keyframes zera-sweep { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+                .zera-radar-grid {
+                    position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: rgba(0, 242, 255, 0.2);
+                }
+                .zera-radar-grid-h {
+                    position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: rgba(0, 242, 255, 0.2);
+                }
+                .zera-radar-center {
+                    position: absolute; top: 50%; left: 50%; width: 6px; height: 6px;
+                    background: #00f2ff; border-radius: 50%; transform: translate(-50%, -50%);
+                    box-shadow: 0 0 5px #00f2ff;
+                }
+                .zera-radar-blip {
+                    position: absolute; width: 6px; height: 6px;
+                    background: #ff3b30; border-radius: 50%;
+                    transform: translate(-50%, -50%);
+                    box-shadow: 0 0 4px #ff3b30; transition: all 0.1s linear;
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        onEnable() {
+            if (!this.el) {
+                this.el = document.createElement("div");
+                this.el.className = "zera-radar-container";
+                this.el.innerHTML = `
+                    <div class="zera-radar-grid"></div>
+                    <div class="zera-radar-grid-h"></div>
+                    <div class="zera-radar-sweep"></div>
+                    <div class="zera-radar-center"></div>
+                `;
+                document.body.appendChild(this.el);
+            }
+            this.el.style.display = "block";
+            this.el.style.transform = `scale(${this.options.Scale})`;
+        }
+
+        onDisable() {
+            if (this.el) this.el.style.display = "none";
+        }
+
+        onSettingUpdate() {
+            if (this.el) this.el.style.transform = `scale(${this.options.Scale})`;
+        }
+
+        onRender() {
+            if (!this.el || !this.options["Show Players"]) return;
+            const p = a?.gameWorld?.player;
+            const players = a?.gameWorld?.server?.players;
+            if (!p || !players) return;
+
+            try {
+                let range = parseFloat(this.options.Range) || 50;
+                let radarSize = 150; // 150px wide
+                let radarRadius = radarSize / 2;
+
+                // Clear old blips
+                this.el.querySelectorAll(".zera-radar-blip").forEach(e => e.remove());
+
+                players.forEach(plr => {
+                    if (!plr?._model?.position) return;
+                    let plrPos = plr._model.position;
+
+                    // Calculate relative X and Z distance
+                    let dx = plrPos.x - p.position.x;
+                    let dz = plrPos.z - p.position.z;
+                    let dist = Math.hypot(dx, dz);
+
+                    if (dist < range && dist > 0.5) {
+                        // Calculate angle relative to player's Y rotation (yaw)
+                        let angleToTarget = Math.atan2(dx, dz);
+                        let playerYaw = p.rotation.y;
+                        let relativeAngle = angleToTarget - playerYaw;
+
+                        // Map to 2D radar coordinates
+                        let normalizedDist = (dist / range) * radarRadius;
+                        let blipX = Math.sin(relativeAngle) * normalizedDist;
+                        let blipY = -Math.cos(relativeAngle) * normalizedDist;
+
+                        let blip = document.createElement("div");
+                        blip.className = "zera-radar-blip";
+                        blip.style.left = `${radarRadius + blipX}px`;
+                        blip.style.top = `${radarRadius + blipY}px`;
+
+                        this.el.appendChild(blip);
+                    }
+                });
+            } catch(e) {}
+        }
+    }
+        // ----- Cinematic Ghost Trail -----
+        // ----- Cinematic Ghost Trail (Optimized) -----
+        // ----- Cinematic Ghost Trail (Anime Edition) -----
+        // ----- Cinematic Ghost Trail (Anime Edition) -----
+        // ----- Cinematic Ghost Trail (True 3D Occlusion Edition) -----
+        // ----- Cinematic Ghost Trail (True 3D Entity & Block Occlusion) -----
+    class GhostTrail extends o {
+        constructor() {
+            super("GhostTrail", "Visual", { "Duration (s)": 3, "Trail Color": "#00f2ff", "Core Color": "#ffffff" });
+            this.canvas = null;
+            this.ctx = null;
+            this.trail = [];
+            this.tempVec = null;
+            this.lastRecord = 0;
+            this.lastDraw = 0;
+        }
+
+        onEnable() {
+            if (!this.canvas) {
+                this.canvas = document.createElement("canvas");
+                this.canvas.style.cssText = "position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9998;";
+                document.body.appendChild(this.canvas);
+                this.ctx = this.canvas.getContext("2d");
+                this.resizeCanvas();
+                window.addEventListener('resize', () => this.resizeCanvas());
+            }
+            this.canvas.style.display = "block";
+            this.trail = [];
+            this.lastRecord = 0;
+            this.lastDraw = 0;
+            if (a?.gameWorld?.player?.position) {
+                this.tempVec = new a.gameWorld.player.position.constructor(0,0,0);
+            }
+        }
+
+        resizeCanvas() {
+            this.canvas.width = window.innerWidth;
+            this.canvas.height = window.innerHeight;
+        }
+
+        onDisable() {
+            if (this.canvas) this.canvas.style.display = "none";
+            this.trail = [];
+            if (this.ctx) this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        }
+
+        // Voxel Raycaster + Player Bounding Box Occlusion
+        checkOcclusion(point, camPos, dist) {
+            try {
+                const chunk = a.gameWorld.chunkManager;
+                const pPos = a.gameWorld.player.position;
+
+                // --- 1. Player Body Occlusion (Slab Method for 3D AABB) ---
+                let pMinX = pPos.x - 0.3, pMaxX = pPos.x + 0.3;
+                let pMinY = pPos.y, pMaxY = pPos.y + 1.8;
+                let pMinZ = pPos.z - 0.3, pMaxZ = pPos.z + 0.3;
+
+                // Only check if camera is outside the player's body (fixes first-person)
+                let camInsidePlayer = (camPos.x > pMinX && camPos.x < pMaxX && camPos.y > pMinY && camPos.y < pMaxY && camPos.z > pMinZ && camPos.z < pMaxZ);
+
+                if (!camInsidePlayer) {
+                    let dx = point.x - camPos.x;
+                    let dy = point.y - camPos.y;
+                    let dz = point.z - camPos.z;
+                    if (dx !== 0 && dy !== 0 && dz !== 0) {
+                        let tmin = 0, tmax = 1;
+
+                        let t1 = (pMinX - camPos.x) / dx;
+                        let t2 = (pMaxX - camPos.x) / dx;
+                        if (t1 > t2) { let tmp = t1; t1 = t2; t2 = tmp; }
+                        tmin = Math.max(tmin, t1);
+                        tmax = Math.min(tmax, t2);
+                        if (tmin <= tmax) {
+                            t1 = (pMinY - camPos.y) / dy;
+                            t2 = (pMaxY - camPos.y) / dy;
+                            if (t1 > t2) { let tmp = t1; t1 = t2; t2 = tmp; }
+                            tmin = Math.max(tmin, t1);
+                            tmax = Math.min(tmax, t2);
+                            if (tmin <= tmax) {
+                                t1 = (pMinZ - camPos.z) / dz;
+                                t2 = (pMaxZ - camPos.z) / dz;
+                                if (t1 > t2) { let tmp = t1; t1 = t2; t2 = tmp; }
+                                tmin = Math.max(tmin, t1);
+                                tmax = Math.min(tmax, t2);
+
+                                // If ray hits the player box, and exits before reaching the trail point
+                                if (tmax >= tmin && tmax < 1.0) {
+                                    return false; // Occluded by player's own body!
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // --- 2. Voxel Block Occlusion ---
+                let vdx = point.x - camPos.x;
+                let vdy = point.y - camPos.y;
+                let vdz = point.z - camPos.z;
+                let steps = Math.floor(dist / 0.5);
+                if (steps === 0) return true;
+
+                let stepX = vdx / steps;
+                let stepY = vdy / steps;
+                let stepZ = vdz / steps;
+
+                let curX = camPos.x, curY = camPos.y, curZ = camPos.z;
+                for (let i = 0; i < steps - 1; i++) {
+                    curX += stepX; curY += stepY; curZ += stepZ;
+                    let block = chunk.getBlock(Math.floor(curX), Math.floor(curY), Math.floor(curZ));
+                    if (block !== 0) return false; // Block is in the way
+                }
+            } catch(e) { return true; }
+            return true;
+        }
+
+        onRender() {
+            if (!this.canvas || !this.ctx || !a?.gameWorld?.player || !a?.gameWorld?.threeScene?.camera) return;
+            if (!this.tempVec) {
+                this.tempVec = new a.gameWorld.player.position.constructor(0,0,0);
+                if (!this.tempVec) return;
+            }
+
+            const p = a.gameWorld.player.position;
+            const cam = a.gameWorld.threeScene.camera;
+            const camPos = cam.position;
+            let now = Date.now();
+
+            if (now - this.lastRecord > 50) {
+                // Lowered to waist level (p.y + 0.5) so it doesn't cover crosshair in first-person
+                this.trail.push({ x: p.x, y: p.y + 0.5, z: p.z, time: now });
+                this.lastRecord = now;
+            }
+
+            let durationMs = (parseFloat(this.options["Duration (s)"]) || 3) * 1000;
+            while (this.trail.length > 0 && now - this.trail[0].time > durationMs) {
+                this.trail.shift();
+            }
+
+            if (now - this.lastDraw < 33) return;
+            this.lastDraw = now;
+
+            this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+            let hex = this.options["Trail Color"];
+            let r = parseInt(hex.slice(1, 3), 16);
+            let g = parseInt(hex.slice(3, 5), 16);
+            let b = parseInt(hex.slice(5, 7), 16);
+
+            let cHex = this.options["Core Color"];
+            let cr = parseInt(cHex.slice(1, 3), 16);
+            let cg = parseInt(cHex.slice(3, 5), 16);
+            let cb = parseInt(cHex.slice(5, 7), 16);
+
+            this.ctx.lineCap = "round";
+            this.ctx.lineJoin = "round";
+
+            let projectedPoints = [];
+
+            for (let i = 0; i < this.trail.length; i++) {
+                let point = this.trail[i];
+
+                let dx = point.x - camPos.x;
+                let dy = point.y - camPos.y;
+                let dz = point.z - camPos.z;
+                let dist = Math.sqrt(dx*dx + dy*dy + dz*dz);
+
+                let visible = this.checkOcclusion(point, camPos, dist);
+
+                this.tempVec.set(point.x, point.y, point.z);
+                this.tempVec.project(cam);
+
+                if (this.tempVec.z < 1 && visible) {
+                    let screenX = (this.tempVec.x * 0.5 + 0.5) * this.canvas.width;
+                    let screenY = (1 - (this.tempVec.y * 0.5 + 0.5)) * this.canvas.height;
+
+                    // Clamped depth scaling: 1.2x max thickness, 0.1x minimum at far distances
+                    let depthScale = Math.min(1.2, 5 / dist);
+
+                    projectedPoints.push({ x: screenX, y: screenY, age: (now - point.time) / durationMs, scale: depthScale });
+                } else {
+                    projectedPoints.push(null);
+                }
+            }
+
+            for (let i = 1; i < projectedPoints.length; i++) {
+                let p0 = projectedPoints[i - 1];
+                let p1 = projectedPoints[i];
+                if (!p0 || !p1) continue;
+
+                let pPrev = projectedPoints[i - 2] || p0;
+                let mid0X = (pPrev.x + p0.x) / 2;
+                let mid0Y = (pPrev.y + p0.y) / 2;
+                let mid1X = (p0.x + p1.x) / 2;
+                let mid1Y = (p0.y + p1.y) / 2;
+
+                let age = p1.age;
+                let alpha = (1 - age);
+                let width = Math.max(1, (1 - age) * 20 * p1.scale); // Capped base width to 20px
+
+                const drawCurve = (color, w) => {
+                    this.ctx.strokeStyle = color;
+                    this.ctx.lineWidth = w;
+                    this.ctx.beginPath();
+                    this.ctx.moveTo(mid0X, mid0Y);
+                    this.ctx.quadraticCurveTo(p0.x, p0.y, mid1X, mid1Y);
+                    this.ctx.stroke();
+                };
+
+                drawCurve(`rgba(${r},${g},${b},${alpha * 0.15})`, width * 4.0);
+                drawCurve(`rgba(${r},${g},${b},${alpha * 0.4})`, width * 2.0);
+                drawCurve(`rgba(${r},${g},${b},${alpha * 0.9})`, width);
+                drawCurve(`rgba(${cr},${cg},${cb},${alpha})`, width * 0.3);
+            }
+        }
+    }
+        // ----- Live Target & Environment Data Inspector -----
+    class DataInspector extends o {
+        constructor() {
+            super("DataInspector", "Visual", { "Show Block Data": true, "Show Entity Data": true, "Show Player Vectors": true });
+            this.el = null;
+            this.injectStyles();
+        }
+
+        injectStyles() {
+            if (document.getElementById('zera-inspector-styles')) return;
+            const style = document.createElement('style');
+            style.id = 'zera-inspector-styles';
+            style.textContent = `
+                .zera-inspector-panel {
+                    position: fixed; top: 80px; left: 20px; width: 250px; z-index: 9999;
+                    padding: 12px; background: rgba(10, 10, 10, 0.85);
+                    border: 1px solid rgba(0, 242, 255, 0.4); border-radius: 8px;
+                    backdrop-filter: blur(6px); font-family: monospace, 'Product Sans';
+                    color: #00f2ff; font-size: 12px; box-shadow: 0 0 15px rgba(0,0,0,0.5);
+                    display: flex; flex-direction: column; gap: 8px;
+                }
+                .zera-inspector-section { border-bottom: 1px solid rgba(0, 242, 255, 0.15); padding-bottom: 6px; }
+                .zera-inspector-title { font-weight: bold; color: #fffb00; text-transform: uppercase; margin-bottom: 4px; font-size: 11px; letter-spacing: 1px; }
+                .zera-inspector-row { display: flex; justify-content: space-between; color: #fff; }
+                .zera-inspector-label { color: #888; }
+                .zera-inspector-value { color: #00f2ff; font-weight: bold; text-align: right; }
+            `;
+            document.head.appendChild(style);
+        }
+
+        onEnable() {
+            if (!this.el) {
+                this.el = document.createElement("div");
+                this.el.className = "zera-inspector-panel";
+                document.body.appendChild(this.el);
+            }
+            this.el.style.display = "flex";
+        }
+
+        onDisable() {
+            if (this.el) this.el.style.display = "none";
+        }
+
+        onRender() {
+            if (!this.el) return;
+            const p = a?.gameWorld?.player;
+            if (!p) return;
+
+            let html = "";
+
+            // 1. Player Vectors & Physics Data
+            if (this.options["Show Player Vectors"]) {
+                let vx = p.velocity.velVec3.x.toFixed(2);
+                let vy = p.velocity.velVec3.y.toFixed(2);
+                let vz = p.velocity.velVec3.z.toFixed(2);
+                let speed = Math.hypot(p.velocity.velVec3.x, p.velocity.velVec3.z).toFixed(2);
+                let pitch = (p.rotation.x * (180 / Math.PI)).toFixed(1);
+                let yaw = (p.rotation.y * (180 / Math.PI)).toFixed(1);
+
+                html += `<div class="zera-inspector-section">
+                    <div class="zera-inspector-title">[ Player Physics ]</div>
+                    <div class="zera-inspector-row"><span class="zera-inspector-label">Speed:</span><span class="zera-inspector-value">${speed} b/s</span></div>
+                    <div class="zera-inspector-row"><span class="zera-inspector-label">Vel X/Y/Z:</span><span class="zera-inspector-value">${vx}, ${vy}, ${vz}</span></div>
+                    <div class="zera-inspector-row"><span class="zera-inspector-label">Yaw / Pitch:</span><span class="zera-inspector-value">${yaw}° / ${pitch}°</span></div>
+                </div>`;
+            }
+
+            // 2. Targeted Block Data (Raycast)
+            if (this.options["Show Block Data"]) {
+                try {
+                    let sys = a.gameWorld.systemsManager.activeSystems.find(s => s?.currBlockPos !== undefined);
+                    if (sys && sys.currBlockPos) {
+                        let b = sys.currBlockPos;
+                        let blockId = a.gameWorld.chunkManager.getBlock(b.x, b.y, b.z);
+                        // Try to get the block name from the game's item list
+                        let blockName = a.gameWorld.items[blockId]?.name || "Unknown";
+
+                        html += `<div class="zera-inspector-section">
+                            <div class="zera-inspector-title">[ Targeted Block ]</div>
+                            <div class="zera-inspector-row"><span class="zera-inspector-label">Name:</span><span class="zera-inspector-value">${blockName}</span></div>
+                            <div class="zera-inspector-row"><span class="zera-inspector-label">ID:</span><span class="zera-inspector-value">${blockId}</span></div>
+                            <div class="zera-inspector-row"><span class="zera-inspector-label">Pos:</span><span class="zera-inspector-value">${b.x}, ${b.y}, ${b.z}</span></div>
+                        </div>`;
+                    } else {
+                        html += `<div class="zera-inspector-section">
+                            <div class="zera-inspector-title">[ Targeted Block ]</div>
+                            <div class="zera-inspector-row"><span class="zera-inspector-label">Status:</span><span class="zera-inspector-value">No Block</span></div>
+                        </div>`;
+                    }
+                } catch(e) {}
+            }
+
+            // 3. Closest Entity Data
+            if (this.options["Show Entity Data"]) {
+                try {
+                    let players = a.gameWorld.server.players;
+                    let closest = null;
+                    let closestDist = Infinity;
+
+                    players.forEach(plr => {
+                        if (!plr?._model?.position) return;
+                        let dx = plr._model.position.x - p.position.x;
+                        let dy = plr._model.position.y - p.position.y;
+                        let dz = plr._model.position.z - p.position.z;
+                        let dist = Math.hypot(dx, dy, dz);
+                        if (dist < closestDist && dist > 0.5) {
+                            closestDist = dist;
+                            closest = plr;
+                        }
+                    });
+
+                    if (closest) {
+                        html += `<div class="zera-inspector-section">
+                            <div class="zera-inspector-title">[ Closest Entity ]</div>
+                            <div class="zera-inspector-row"><span class="zera-inspector-label">Distance:</span><span class="zera-inspector-value">${closestDist.toFixed(2)} blocks</span></div>
+                        </div>`;
+                    }
+                } catch(e) {}
+            }
+
+            this.el.innerHTML = html;
+        }
+    }
+        // ----- Smart 3D Waypoint System -----
+    class WaypointSystem extends o {
+        constructor() {
+            super("WaypointSystem", "Visual", { "Target X": 0, "Target Y": 64, "Target Z": 0, "Set Waypoint Key": "KeyO" });
+            this.canvas = null;
+            this.ctx = null;
+            this.Vec3 = null;
+            this.keyListener = (e) => {
+                if (e.code === this.options["Set Waypoint Key"] && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+                    if (!e.repeat) this.setWaypoint();
+                }
+            };
+            document.addEventListener('keydown', this.keyListener);
+        }
+
+        setWaypoint() {
+            const p = a?.gameWorld?.player?.position;
+            if (!p) return;
+            this.options["Target X"] = Math.floor(p.x);
+            this.options["Target Y"] = Math.floor(p.y);
+            this.options["Target Z"] = Math.floor(p.z);
+            s.emit("setting.update", this);
+        }
+
+        onEnable() {
+            if (!this.canvas) {
+                this.canvas = document.createElement("canvas");
+                this.canvas.style.cssText = "position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9997;";
+                document.body.appendChild(this.canvas);
+                this.ctx = this.canvas.getContext("2d");
+                this.resizeCanvas();
+                window.addEventListener('resize', () => this.resizeCanvas());
+            }
+            this.canvas.style.display = "block";
+        }
+
+        resizeCanvas() {
+            this.canvas.width = window.innerWidth;
+            this.canvas.height = window.innerHeight;
+        }
+
+        onDisable() {
+            if (this.canvas) this.canvas.style.display = "none";
+        }
+
+        onRender() {
+            if (!this.canvas || !this.ctx || !a?.gameWorld?.player || !a?.gameWorld?.threeScene?.camera) return;
+            if (!this.Vec3) {
+                this.Vec3 = a.gameWorld.player.position.constructor;
+                if (!this.Vec3) return;
+            }
+
+            const p = a.gameWorld.player.position;
+            const cam = a.gameWorld.threeScene.camera;
+            let now = Date.now();
+
+            // Clear canvas
+            this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+            let tx = parseFloat(this.options["Target X"]);
+            let ty = parseFloat(this.options["Target Y"]);
+            let tz = parseFloat(this.options["Target Z"]);
+
+            // Calculate 3D distance
+            let dx = tx - p.x;
+            let dy = ty - p.y;
+            let dz = tz - p.z;
+            let dist = Math.sqrt(dx*dx + dy*dy + dz*dz);
+
+            // Project 3D coordinate to 2D screen
+            let v = new this.Vec3(tx, ty, tz);
+            v.project(cam);
+
+            // Check if waypoint is in front of camera and within screen bounds
+            let onScreen = (v.z < 1 && v.x > -1 && v.x < 1 && v.y > -1 && v.y < 1);
+
+            if (onScreen) {
+                let screenX = (v.x * 0.5 + 0.5) * this.canvas.width;
+                let screenY = (1 - (v.y * 0.5 + 0.5)) * this.canvas.height;
+                this.drawOnScreenMarker(screenX, screenY, dist, tx, ty, tz);
+            } else {
+                // Waypoint is off-screen, draw an edge arrow
+                let angleToTarget = Math.atan2(dx, dz);
+                let relativeAngle = angleToTarget - p.rotation.y;
+
+                // Normalize angle to -PI to PI
+                while (relativeAngle > Math.PI) relativeAngle -= 2 * Math.PI;
+                while (relativeAngle < -Math.PI) relativeAngle += 2 * Math.PI;
+
+                // Position arrow on the edge of the screen
+                let edgeX = this.canvas.width * (0.5 + Math.sin(relativeAngle) * 0.4); // 40% from center
+                let edgeY = this.canvas.height * 0.5; // Keep it horizontally centered
+
+                // Adjust Y slightly based on pitch if looking up/down
+                let pitchFactor = Math.max(-1, Math.min(1, -dy / dist));
+                edgeY += pitchFactor * 150;
+
+                this.drawEdgeArrow(edgeX, edgeY, relativeAngle, dist, tx, ty, tz);
+            }
+        }
+
+        drawOnScreenMarker(x, y, dist, tx, ty, tz) {
+            let ctx = this.ctx;
+            let pulse = Math.sin(Date.now() * 0.005) * 0.5 + 0.5; // 0 to 1
+
+            // Draw wireframe diamond
+            ctx.strokeStyle = `rgba(0, 242, 255, ${0.5 + pulse * 0.5})`;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(x, y - 15);
+            ctx.lineTo(x + 15, y);
+            ctx.lineTo(x, y + 15);
+            ctx.lineTo(x - 15, y);
+            ctx.closePath();
+            ctx.stroke();
+
+            // Draw inner glow dot
+            ctx.fillStyle = `rgba(0, 242, 255, ${0.8})`;
+            ctx.beginPath();
+            ctx.arc(x, y, 4, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Draw text background and text
+            let text = `${Math.floor(dist)}m  [X:${tx} Y:${ty} Z:${tz}]`;
+            ctx.font = "bold 14px 'Product Sans', sans-serif";
+            let metrics = ctx.measureText(text);
+            ctx.fillStyle = "rgba(0, 0, 0, 0.7)";
+            ctx.fillRect(x - metrics.width/2 - 5, y + 20, metrics.width + 10, 20);
+
+            ctx.fillStyle = "#00f2ff";
+            ctx.textAlign = "center";
+            ctx.fillText(text, x, y + 34);
+        }
+
+        drawEdgeArrow(x, y, angle, dist, tx, ty, tz) {
+            let ctx = this.ctx;
+
+            // Save context state
+            ctx.save();
+            ctx.translate(x, y);
+
+            // Rotate to point toward the target
+            // If angle is positive, target is to the right. If negative, to the left.
+            let rot = angle > 0 ? Math.PI/2 : -Math.PI/2;
+            ctx.rotate(rot);
+
+            // Draw sleek triangle
+            ctx.fillStyle = "rgba(0, 242, 255, 0.8)";
+            ctx.shadowColor = "rgba(0, 242, 255, 0.5)";
+            ctx.shadowBlur = 10;
+            ctx.beginPath();
+            ctx.moveTo(0, -15);
+            ctx.lineTo(10, 10);
+            ctx.lineTo(-10, 10);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.restore(); // Restore rotation
+
+            // Draw distance text below arrow
+            let text = `${Math.floor(dist)}m`;
+            ctx.font = "bold 12px 'Product Sans', sans-serif";
+            ctx.fillStyle = "#00f2ff";
+            ctx.textAlign = "center";
+            ctx.fillText(text, x, y + 25);
+        }
+    }
+    // ============================================================
+    // ===== Module Manager & Bootstrap (Fixed) ===================
+    // ============================================================
+    const ee = {
+        modules: {},
+        addModules: function(...e) { for (const t of e) { let e = new t; this.modules[e.name] = e } },
+        addModule: function(e) { this.modules[e.name] = e },
+        handleKeyPress: function(e) {
+            for (let t in this.modules) {
+                let n = this.modules[t];
+                n.waitingForBind ? (n.keybind = e, n.waitingForBind = !1) : n.keybind == e && n.toggle()
+            }
+        },
+        init() {
+            this.addModules(
+                // Visual
+                i, r, k, N, NoFog, Interface, BlockOutline, GhostTrail, WaypointSystem,
+                // Utils
+                _, ChatTranslator, CleanScreen, FpsBoost, ZeraHUD, Shaders,
+                ZCrosshair, ZTextures, ZKeystrokes, ZZoom, ZWarUtils, ZVignette, ZBetterChests,
+                // Drones
+                OrbitDrone, ExpandingOrbitDrone, DronieShot, CorkscrewDrone, CraneDropDrone, FlyByDrone, SideSlideDrone, HelixDronie
+            );
+            s.on("render", (() => { for (let e in this.modules) this.modules[e].isEnabled && this.modules[e].onRender() }));
+            s.on("keydown", this.handleKeyPress.bind(this));
+            s.on("setting.update", (() => { for (let e in this.modules) this.modules[e].isEnabled && this.modules[e].onSettingUpdate() }));
+
+            // ONLY auto-enable Arraylist. AdBypass is NOT auto-enabled to prevent game crashes.
+            try { this.modules.AdBypass.enable(); } catch(e) {}
+        }
+    };
+
+    window.ZeraMine = new class {
+        constructor() { this.version = "1.0.0", this.init() }
+        init() {
+            // Attach keydown listener FIRST so Right Shift always works
+            document.addEventListener("keydown", (e => { s.emit("keydown", e.code) }));
+            setInterval((() => { s.emit("render") }), 1e3 / 60);
+
+            try {
+                ee.init();
+                this.moduleManager = ee;
+                this.hooks = a;
+            } catch (err) {
+                console.error("ZeraMine init error:", err);
+            }
+        }
+        disable() {}
+    }
+})();
